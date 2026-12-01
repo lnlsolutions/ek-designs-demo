@@ -268,6 +268,7 @@ let JOBS=JOB_RAW.map((r,i)=>{
     install:installIn?daysAhead(installIn):null,
     created:daysAgo(Math.abs(measureAgo)+2),crew,leadId:lead?lead.id:null};
 });
+JOBS.filter(j=>j.stage==='Installed').slice(0,4).forEach(j=>j.stage='Paid');
 const STAGE_FLOW=['Measure booked','Measured','Template','Approved','Fabrication','Install scheduled','Installed','Invoiced','Paid'];
 const stageIdx=s=>{const i=STAGE_FLOW.indexOf(s);return i<0?(s==='Quote sent'?1:0):i};
 
@@ -344,12 +345,21 @@ const CREWS=[
  {name:'Rosa Medina',role:'Office manager',jobs:0,revenue:0,util:68}
 ];
 let BOOKINGS=[];
-['Measure','Install','Measure','Install','Showroom','Measure','Install'].forEach((t,i)=>{
-  const j=JOBS[i+1]||JOBS[0];
-  BOOKINGS.push({id:'B-'+(400+i),type:t,date:daysAhead(i<3?i:(i-3)),time:['8:00 AM','10:30 AM','1:00 PM','3:00 PM'][i%4],
-    client:j.client,jobId:j.id,zip:j.zip,crew:t==='Install'?'Danny':(t==='Showroom'?'Rosa':'Marco'),status:'Confirmed'});
+/* bookings come from the jobs that are actually at those stages, never invented separately */
+JOBS.filter(j=>j.stage==='Measure booked').forEach((j,i)=>{
+  j.measure=daysAhead(i%3);
+  BOOKINGS.push({id:'B-'+(400+i),type:'Measure',date:j.measure,time:['8:00 AM','10:30 AM','1:00 PM'][i%3],
+    client:j.client,jobId:j.id,zip:j.zip,crew:'Marco',status:'Confirmed'});
 });
-BOOKINGS.push({id:'B-410',type:'Measure',date:daysAhead(0),time:'3:00 PM',client:'Chris Vaughn',jobId:null,zip:'85045',crew:'Marco',status:'Confirmed'});
+JOBS.filter(j=>j.stage==='Install scheduled').forEach((j,i)=>{
+  BOOKINGS.push({id:'B-'+(430+i),type:'Install',date:j.install,time:['8:00 AM','10:30 AM'][i%2],
+    client:j.client,jobId:j.id,zip:j.zip,crew:'Danny',status:'Confirmed'});
+});
+JOBS.filter(j=>j.stage==='Template').forEach(j=>{
+  BOOKINGS.push({id:'B-450',type:'Template',date:daysAhead(1),time:'1:00 PM',client:j.client,jobId:j.id,zip:j.zip,crew:'Marco',status:'Confirmed'});
+});
+BOOKINGS.push({id:'B-460',type:'Showroom',date:TODAY,time:'1:00 PM',client:'Nicole Barnes',jobId:null,zip:'85338',crew:'Rosa',status:'Confirmed'});
+BOOKINGS.push({id:'B-461',type:'Measure',date:TODAY,time:'3:00 PM',client:'Chris Vaughn',jobId:null,zip:'85045',crew:'Marco',status:'Confirmed'});
 let MESSAGES=[
  {id:'m1',with:'Melissa Tran',channel:'SMS',unread:1,msgs:[
    {from:'them',text:'Got the quote, thank you. Is the waterfall edge included in that number?',at:'9:12 AM'},
