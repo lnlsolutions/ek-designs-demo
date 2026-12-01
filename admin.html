@@ -160,7 +160,7 @@ tbody tr:hover{background:#FFFCF7}
       <div class="search"><span>⌕</span><input id="gSearch" placeholder="Search a client, job, invoice or ZIP" oninput="globalSearch(this.value)"></div>
       <button class="btn gold" onclick="newLeadModal()">+ New lead</button>
       <button class="btn" onclick="newQuoteModal()">+ Quote</button>
-      <div class="who"><div class="av" id="whoAv">EC</div><div><b style="color:var(--ink)" id="whoName">Elias Cruz</b><br><span id="whoRole">Owner</span></div></div>
+      <div class="who"><div class="av" id="whoAv">EK</div><div><b style="color:var(--ink)" id="whoName">EK Designs</b><br><span id="whoRole">Admin</span></div></div>
     </div>
     <div class="view" id="view"></div>
   </div>
@@ -296,7 +296,7 @@ const CAMPAIGNS=[
 ];
 const SEQUENCES=[
  {id:'s1',name:'New lead, first 10 days',trigger:'Lead created, no measure booked',status:'Active',
-  steps:[{d:0,ch:'SMS',text:'Hi {first}, Elias at EK Designs. Got your countertop request. Want me to send a price range today, or book a free measure?'},
+  steps:[{d:0,ch:'SMS',text:'Hi {first}, This is EK Designs. Got your countertop request. Want me to send a price range today, or book a free measure?'},
          {d:1,ch:'Email',text:'{first}, here are three slabs in your budget with photos attached.'},
          {d:3,ch:'SMS',text:'Still shopping {first}? Free in-home measure takes about 30 minutes.'},
          {d:7,ch:'Email',text:'Last check in. We hold quotes for 30 days, so no rush.'},
@@ -384,7 +384,7 @@ let ACTIVITY=[
 ];
 let PENDING=[
  {id:'p1',type:'SMS batch',title:'Follow up with 6 leads who have not replied in 3 days',
-  body:'Hi {first}, Elias at EK Designs. Still want a price on your countertops? I can send a range today or book a free measure this week.',
+  body:'Hi {first}, This is EK Designs. Still want a price on your countertops? I can send a range today or book a free measure this week.',
   detail:'Goes to 6 leads in Contacted and New: Priya Raman, Marcus Reed, Tasha Moore, Ed Nunez, Hector Salas, Chris Vaughn.',
   cta:'Approve and send 6 texts'},
  {id:'p2',type:'Invoice',title:'Invoice the Whitfield kitchen once install is signed off',
@@ -570,7 +570,7 @@ Thanks for the photos and the measurements. Here is where your ${esc(l.project.t
 ${esc(l.stone)}, ${l.sqft} sq ft, ${esc(l.edge)} edge: ${money(l.estimate[0])} to ${money(l.estimate[1])} installed, including template, fabrication and install.
 That range holds for 30 days. The exact number is confirmed at the free measure, because the slab you pick and the final square footage move it either way.
 If it works, reply with a day this week and I will bring the slab samples.
-Elias, EK Designs Stone Fabrication
+EK Designs Stone Fabrication
 (480) 525-4623 · Office@ekdesignsc.net`;
   modal('Email the quote · '+esc(l.name),`<label>To</label><input id="eq_to" value="${esc(l.email||'')}" placeholder="their email">
     <label style="margin-top:8px">Subject</label><input id="eq_sub" value="Your ${esc(l.project)} countertop quote from EK Designs">
@@ -597,7 +597,7 @@ function setX(id,n){const l=LEADS.find(x=>x.id===id);l.xdate=daysAhead(n);save()
 function setStage(id,s){const l=LEADS.find(x=>x.id===id);l.stage=s;if(s==='Won')l.xdate=null;save();log(l.name+' moved to '+s);toast(l.name+' → '+s);closeModal();render();}
 function addNote(id){const el=$('#lnote');if(!el||!el.value.trim())return;const l=LEADS.find(x=>x.id===id);l.notes.push(el.value.trim());save();leadDrawer(id);}
 function textLead(id){const l=LEADS.find(x=>x.id===id);const body=`<div class="note" style="margin-bottom:10px">To ${esc(l.name)} at ${esc(l.phone)}</div>
-  <textarea id="smstxt" rows="5">Hi ${l.name.split(' ')[0]}, Elias at EK Designs. Following up on your ${l.project.toLowerCase()} quote. Do you want me to hold a template date this week?</textarea>
+  <textarea id="smstxt" rows="5">Hi ${l.name.split(' ')[0]}, This is EK Designs. Following up on your ${l.project.toLowerCase()} quote. Do you want me to hold a template date this week?</textarea>
   <div class="row" style="margin-top:10px"><button class="btn sm gold" onclick="sendText('${id}')">Send text</button><button class="btn sm" onclick="closeModal()">Cancel</button></div>`;
   modal('Text '+l.name,body);}
 function sendText(id){const l=LEADS.find(x=>x.id===id);const t=$('#smstxt').value;
@@ -699,7 +699,7 @@ function saveInstall(id){const j=JOBS.find(x=>x.id===id);j.install=$('#ri_date')
   const b=BOOKINGS.find(b=>b.jobId===id);if(b)b.date=j.install;else BOOKINGS.push({id:uid('B-'),type:'Install',date:j.install,time:'8:00 AM',client:j.client,jobId:j.id,zip:j.zip,crew:'Danny',status:'Confirmed'});
   save();log(j.client+' install moved to '+fmtLong(j.install));toast('Install set for '+fmtLong(j.install));closeModal();render();}
 function textLead2(id){const j=JOBS.find(x=>x.id===id);
-  const body=`<textarea id="smstxt" rows="4">Hi ${j.client.split(' ')[0]}, Elias at EK Designs with an update on your ${j.project.toLowerCase()}. Everything is on schedule. I will confirm the install window 48 hours ahead.</textarea>
+  const body=`<textarea id="smstxt" rows="4">Hi ${j.client.split(' ')[0]}, EK Designs with an update on your ${j.project.toLowerCase()}. Everything is on schedule. I will confirm the install window 48 hours ahead.</textarea>
   <div class="row" style="margin-top:10px"><button class="btn sm gold" onclick="sendJobText('${id}')">Send text</button><button class="btn sm" onclick="closeModal()">Cancel</button></div>`;
   modal('Text '+j.client,body);}
 function sendJobText(id){const j=JOBS.find(x=>x.id===id);const t=$('#smstxt').value;
@@ -1016,7 +1016,7 @@ function sendMsg(){const el=$('#msgIn');if(!el||!el.value.trim())return;const t=
   t.msgs.push({from:'me',text:el.value.trim(),at:'just now'});t.unread=0;save();log('Reply sent to '+t.with);renderMessages();}
 function agentReply(){const t=MESSAGES.find(m=>m.id===openThread);
   const last=t.msgs[t.msgs.length-1].text;
-  const draft=`Hi ${t.with.split(' ')[0]}, Elias at EK Designs. ${/slab|showroom|saturday/i.test(last)?'Saturday morning works, come by the shop at 9 and I will have three warm whites pulled for you.':'Thanks for getting back to me. I can hold your template date this week, just say the word.'}`;
+  const draft=`Hi ${t.with.split(' ')[0]}, EK Designs here. ${/slab|showroom|saturday/i.test(last)?'Saturday morning works, come by the shop at 9 and I will have three warm whites pulled for you.':'Thanks for getting back to me. I can hold your template date this week, just say the word.'}`;
   PENDING.unshift({id:uid('p'),type:'SMS',title:'Reply to '+t.with,body:draft,detail:'Drafted from the thread. Sends from the shop number.',cta:'Approve and send'});
   save();log('Agent drafted a reply for '+t.with);toast('Draft added to the approval queue');render();}
 
@@ -1074,7 +1074,7 @@ function saveRates(){save();log('Stone pricing table updated');toast('Pricing up
 function resetDemo(){try{localStorage.removeItem(STORE)}catch(e){};location.reload();}
 
 /* ============ EK Agent: chat, answers from real records, actions behind approval ============ */
-let AGENT=[{from:'agent',text:"Morning Elias. I have the shop open. Ask me anything about the book, or tell me what to get done and I will draft it for your approval."}];
+let AGENT=[{from:'agent',text:"Morning. The shop is open. Ask me anything about the book, or tell me what to get done and I will draft it for your approval."}];
 const VIEW_META={today:['Dashboard','Everything happening in the shop today'],agent:['EK Agent','Ask, draft and approve without leaving the screen'],
  leads:['Leads','Every inquiry, what they asked for and when the next touch is'],jobs:['Jobs','From measure to paid, one board'],
  quotes:['Quotes & Invoices','What is out, what is owed and what came in'],booking:['Schedule','Measures, installs and showroom visits'],
@@ -1185,7 +1185,7 @@ function draftFollowUps(){
   const due=LEADS.filter(l=>l.xdate&&l.xdate<=TODAY&&!['Lost','Won'].includes(l.stage));
   return {id:uid('p'),type:'SMS batch',cta:'Approve and send '+due.length+' texts',
     title:'Follow up with '+due.length+' leads due today',
-    body:'Hi {first}, Elias at EK Designs. Still want a price on your '+'{project}? I can send a range today or book a free measure this week.',
+    body:'Hi {first}, This is EK Designs. Still want a price on your '+'{project}? I can send a range today or book a free measure this week.',
     detail:due.map(l=>l.name).join(', '),
     exec:()=>{due.forEach(l=>{l.touches.push({type:'SMS',at:TODAY});if(l.stage==='New')l.stage='Contacted';l.xdate=daysAhead(3)})}};
 }
@@ -1288,7 +1288,7 @@ function mergeWeb(){
   return {added,booked,msgs};
 }
 /* gate: owner and manager share one dashboard, each with their own code */
-const ROLES={'ek2026':{who:'Elias Cruz',role:'Owner',ini:'EC'},'ekmgr2026':{who:'Shop manager',role:'Manager',ini:'SM',greet:'Manager'}};
+const ROLES={'ek2026':{who:'EK Designs',role:'Admin',ini:'EK'}};
 function applyRole(code){
   const r=ROLES[code]||ROLES.ek2026;
   const n=document.getElementById('whoName'),ro=document.getElementById('whoRole'),a=document.getElementById('whoAv');
@@ -1299,7 +1299,7 @@ function unlock(){
   if(ROLES[v]){try{sessionStorage.setItem('ek_auth',v)}catch(e){}
     applyRole(v);
     const g=document.getElementById('ekGate');if(g)g.style.display='none';
-    toast('Welcome back, '+(ROLES[v].greet||ROLES[v].who.split(' ')[0]));}
+    toast('Signed in');}
   else{toast('That code is not right');}
 }
 try{const a=sessionStorage.getItem('ek_auth');if(a&&ROLES[a]){const g=document.getElementById('ekGate');if(g)g.style.display='none';applyRole(a)}}catch(e){}

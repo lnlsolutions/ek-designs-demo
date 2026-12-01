@@ -83,7 +83,7 @@
         const lead = addLead({ name, phone, email: document.getElementById('q_email').value.trim(),
           timeline: document.getElementById('q_when').value, source: 'Website funnel', note: 'Started the funnel', status: 'New' });
         window.__ekLeadId = lead.id;
-        window.EK.text(lead, 'Hi ' + name.split(' ')[0] + ', Elias at EK Designs. Got your countertop request. Reply here with photos of the space or pick a free measure time: lnlsolutions.github.io/ek-designs-demo/book.html');
+        window.EK.text(lead, 'Hi ' + name.split(' ')[0] + ', This is EK Designs. Got your countertop request. Reply here with photos of the space or pick a free measure time: lnlsolutions.github.io/ek-designs-demo/book.html');
       }
       if (n === 3) {
         const zip = document.getElementById('q_zip').value.trim();
@@ -177,9 +177,9 @@
         + '<div class="opt" style="cursor:default"><b>Text us your photos</b><span>Snap the kitchen and we will check the layout before the visit.</span>'
         + '<a class="btn btn--line" style="margin-top:10px;width:100%" href="sms:+14805254623">Text (480) 525-4623</a></div>'
         + '</div>'
-        + '<div class="fnote" style="margin-top:12px;padding:10px 12px;background:#F3F7EE;border:1px solid #DCE7CE;border-radius:10px">A text just went to ' + (document.getElementById('q_phone').value || 'your phone') + ' with this range and the booking link, so it is in your pocket. Elias answers replies himself.</div>'
+        + '<div class="fnote" style="margin-top:12px;padding:10px 12px;background:#F3F7EE;border:1px solid #DCE7CE;border-radius:10px">A text just went to ' + (document.getElementById('q_phone').value || 'your phone') + ' with this range and the booking link, so it is in your pocket. Replies come straight to the shop.</div>'
         + (photos.length ? '<div class="fnote" style="margin-top:12px">' + photos.length + ' photo' + (photos.length > 1 ? 's' : '') + ' came with your request, so we can check the layout before we call.</div>' : '')
-        + '<div class="fnote" style="margin-top:14px">Prefer to talk? Call <a href="tel:+14805254623" style="color:var(--gold3);font-weight:700">(480) 525-4623</a> and ask for Elias.</div>';
+        + '<div class="fnote" style="margin-top:14px">Prefer to talk? Call <a href="tel:+14805254623" style="color:var(--gold3);font-weight:700">(480) 525-4623</a> and we will pick up.</div>';
       document.getElementById('qResult').innerHTML = html;
       const all = read();
       if (all[0]) { window.EK.msg(all[0].id, 'Your range came out ' + '$' + lo.toLocaleString() + ' to $' + hi.toLocaleString() + ' for ' + sqft + ' sq ft of ' + q.stone + '. Want me to book the free measure?'); }

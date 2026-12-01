@@ -70,7 +70,7 @@
       const rec = window.EK.add({ name, phone: lead.phone || '', project: lead.project || 'Kitchen',
         material: lead.stone || 'Undecided', sqft: lead.sqft || 60, timeline: lead.timeline || '',
         source: 'AI assistant', status: 'New', note: 'Sent ' + shots.length + ' photo(s) to the assistant', photos: shots.slice() });
-      window.EK.text(rec, 'Hi ' + name.split(' ')[0] + ', Elias at EK Designs. Got your ' + shots.length + ' photo(s). Looking at them now, I will send a range today. Want me to hold a free measure slot this week?');
+      window.EK.text(rec, 'Hi ' + name.split(' ')[0] + ', EK Designs here. Got your ' + shots.length + ' photo(s). Looking at them now, I will send a range today. Want me to hold a free measure slot this week?');
     } catch (e) {}
     shots = []; waitingName = false;
   }
@@ -181,7 +181,7 @@
       lead.name = t;
       if (waitingName) {
         saveShots(t); step = 0;
-        say('Saved, ' + t.split(' ')[0] + '. Elias looks at the photos and sends a range today.');
+        say('Saved, ' + t.split(' ')[0] + '. We look at the photos and send a range today.');
         quick([['Book the free measure', () => { location.href = 'book.html'; }], ['What does it cost?', () => askProject()]]);
         return;
       }
@@ -200,7 +200,7 @@
     if (!shots.length) { say('That file did not come through. Phone photos work best, jpg or png.'); return; }
     if (lead.name) {
       saveShots(lead.name);
-      say('Got them, ' + lead.name.split(' ')[0] + '. ' + shots.length + ' photo(s) are on your file and Elias will look before he calls.');
+      say('Got them, ' + lead.name.split(' ')[0] + '. ' + shots.length + ' photo(s) are on your file and we will look before we call.');
       quick([['Book the free measure', () => { location.href = 'book.html'; }], ['What does it cost?', () => { step = 0; askProject(); }]]);
     } else {
       waitingName = true; step = 1;
