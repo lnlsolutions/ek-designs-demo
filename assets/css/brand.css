@@ -275,3 +275,14 @@ td{padding:12px 14px;border-top:1px solid #F0E9DC;font-size:13.6px}
   .burger{display:block}
   .hnav .hphone{display:none}
 }
+
+/* photo uploads, public funnel and lead record */
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.thumbs .th{position:relative;width:80px;height:80px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.thumbs .th img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs .th button{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(20,16,10,.78);color:#fff;font-size:13px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.thumbs .th span{position:absolute;bottom:0;left:0;right:0;font-size:8.5px;background:rgba(20,16,10,.62);color:#fff;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* assistant photo button */
+#ekPhoto{background:transparent;border:1px solid var(--line);border-radius:9px;width:34px;height:34px;font-size:15px;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}
+#ekPhoto:hover{border-color:var(--gold);background:#FBF6EC}

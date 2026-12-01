@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Owner Dashboard | EK Designs</title><meta name="robots" content="noindex,nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/brand.css?v=20261130b?v=20261130b">
+<link rel="stylesheet" href="assets/css/brand.css?v=20261130b">
 <style>body{background:linear-gradient(150deg,#241F18,#3C342A);min-height:100vh;display:flex;align-items:center;justify-content:center}
 .gate{background:#FAF7F2;border-radius:18px;padding:30px;max-width:400px;width:calc(100% - 32px);box-shadow:0 30px 80px rgba(0,0,0,.4)}
 .gate .mk{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#D8B579,#B08A4F);color:#241B0C;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:15px;margin-bottom:14px}</style>
@@ -21,7 +21,8 @@
 <script>
 function go(){
   var v=(document.getElementById('code').value||'').trim();
-  if(v==='ek2026'){try{sessionStorage.setItem('ek_auth','1')}catch(e){};location.href='admin.html';}
+  const k=v.trim().toLowerCase();
+  if(k==='ek2026'||k==='ekmgr2026'){try{sessionStorage.setItem('ek_auth',k)}catch(e){};location.href='admin.html';}
   else{document.getElementById('err').textContent='That code is not right.'}
 }
 </script></body></html>

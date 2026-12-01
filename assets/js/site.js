@@ -25,7 +25,25 @@
     all.unshift(lead); write(all);
     return lead;
   }
-  window.EK = { read: ensure, add: addLead, readBookings: readB };
+  const MKEY = 'ek_msgs_v1';
+  const readM = () => { try { return JSON.parse(localStorage.getItem(MKEY)) || []; } catch (e) { return []; } };
+  function autoText(lead, body) {
+    try {
+      const all = readM();
+      all.unshift({ id: 'M-' + Date.now() + Math.floor(Math.random() * 90), with: lead.name, channel: 'SMS',
+        unread: 0, leadId: lead.id, at: new Date().toISOString(), msgs: [{ from: 'me', text: body, at: 'just now' }] });
+      localStorage.setItem(MKEY, JSON.stringify(all.slice(0, 60)));
+    } catch (e) {}
+  }
+  function addMsg(leadId, body) {
+    try {
+      const all = readM(); const th = all.find(m => m.leadId === leadId);
+      if (th) { th.msgs.push({ from: 'me', text: body, at: 'just now' }); }
+      else { all.unshift({ id: 'M-' + Date.now(), with: 'Lead ' + leadId, channel: 'SMS', unread: 0, leadId, at: new Date().toISOString(), msgs: [{ from: 'me', text: body, at: 'just now' }] }); }
+      localStorage.setItem(MKEY, JSON.stringify(all.slice(0, 60)));
+    } catch (e) {}
+  }
+  window.EK = { read: ensure, add: addLead, readBookings: readB, readMsgs: readM, text: autoText, msg: addMsg };
 
   /* nav */
   const burger = document.getElementById('burger'), links = document.getElementById('navlinks');
@@ -62,8 +80,10 @@
         const phone = document.getElementById('q_phone').value.trim();
         if (!name || name.length < 2) { alert('What name should we put on the quote?'); return; }
         if (phone.replace(/\D/g, '').length < 10) { alert('A 10 digit mobile number, so we can text the quote.'); return; }
-        addLead({ name, phone, email: document.getElementById('q_email').value.trim(),
+        const lead = addLead({ name, phone, email: document.getElementById('q_email').value.trim(),
           timeline: document.getElementById('q_when').value, source: 'Website funnel', note: 'Started the funnel', status: 'New' });
+        window.__ekLeadId = lead.id;
+        window.EK.text(lead, 'Hi ' + name.split(' ')[0] + ', Elias at EK Designs. Got your countertop request. Reply here with photos of the space or pick a free measure time: lnlsolutions.github.io/ek-designs-demo/book.html');
       }
       if (n === 3) {
         const zip = document.getElementById('q_zip').value.trim();
@@ -73,6 +93,58 @@
       set(n);
     };
     window.qBack = n => set(n);
+
+    /* photos: shrink in the browser so they travel with the lead */
+    const photoInput = document.getElementById('q_photos');
+    const thumbBox = document.getElementById('q_thumbs');
+    const photoNote = document.getElementById('q_photoNote');
+    let photos = [];
+    const shrink = file => new Promise(res => {
+      const fr = new FileReader();
+      fr.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const max = 1000, s = Math.min(1, max / Math.max(img.width, img.height));
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          res(c.toDataURL('image/jpeg', 0.62));
+        };
+        img.onerror = () => res(null);
+        img.src = fr.result;
+      };
+      fr.onerror = () => res(null);
+      fr.readAsDataURL(file);
+    });
+    const paintThumbs = () => {
+      if (!thumbBox) return;
+      thumbBox.innerHTML = photos.map((p, i) =>
+        '<div class="th"><img src="' + p.data + '" alt="' + (p.name || 'photo') + '"><button type="button" onclick="qDropPhoto(' + i + ')" aria-label="Remove">×</button>'
+        + '<span>' + (p.name || 'photo').slice(0, 22) + '</span></div>').join('');
+      if (photoNote) photoNote.textContent = photos.length ? photos.length + ' of 4 added' : 'Up to 4 photos';
+    };
+    const savePhotos = () => {
+      const all = read();
+      if (all[0]) { all[0].photos = photos.slice(); write(all); }
+    };
+    window.qDropPhoto = i => { photos.splice(i, 1); paintThumbs(); savePhotos(); };
+    if (photoInput) photoInput.addEventListener('change', async e => {
+      const files = [...e.target.files].slice(0, Math.max(0, 4 - photos.length));
+      for (const f of files) {
+        if (!f.type.startsWith('image/')) continue;
+        const data = await shrink(f);
+        if (data) photos.push({ name: f.name, data, kb: Math.round(data.length * 0.75 / 1024) });
+      }
+      photoInput.value = '';
+      paintThumbs(); savePhotos();
+      if (files.length && photos.length >= 4) toastPhoto('Four is plenty. More photos can go by text.');
+    });
+    const toastPhoto = msg => {
+      const el = document.createElement('div');
+      el.textContent = msg;
+      el.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:#241B0C;color:#F6EEE1;padding:10px 16px;border-radius:10px;font:600 13px Inter,sans-serif;z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,.25)';
+      document.body.appendChild(el); setTimeout(() => el.remove(), 2600);
+    };
 
     window.qShow = () => {
       const sqft = Math.max(8, Number(document.getElementById('q_sqft').value) || 60);
@@ -105,10 +177,13 @@
         + '<div class="opt" style="cursor:default"><b>Text us your photos</b><span>Snap the kitchen and we will check the layout before the visit.</span>'
         + '<a class="btn btn--line" style="margin-top:10px;width:100%" href="sms:+14805254623">Text (480) 525-4623</a></div>'
         + '</div>'
+        + '<div class="fnote" style="margin-top:12px;padding:10px 12px;background:#F3F7EE;border:1px solid #DCE7CE;border-radius:10px">A text just went to ' + (document.getElementById('q_phone').value || 'your phone') + ' with this range and the booking link, so it is in your pocket. Elias answers replies himself.</div>'
+        + (photos.length ? '<div class="fnote" style="margin-top:12px">' + photos.length + ' photo' + (photos.length > 1 ? 's' : '') + ' came with your request, so we can check the layout before we call.</div>' : '')
         + '<div class="fnote" style="margin-top:14px">Prefer to talk? Call <a href="tel:+14805254623" style="color:var(--gold3);font-weight:700">(480) 525-4623</a> and ask for Elias.</div>';
       document.getElementById('qResult').innerHTML = html;
       const all = read();
-      if (all[0]) { all[0].material = q.stone; all[0].sqft = sqft; all[0].edge = edge; all[0].extras = q.extras;
+      if (all[0]) { window.EK.msg(all[0].id, 'Your range came out ' + '$' + lo.toLocaleString() + ' to $' + hi.toLocaleString() + ' for ' + sqft + ' sq ft of ' + q.stone + '. Want me to book the free measure?'); }
+      if (all[0]) { all[0].photos = photos.slice(); all[0].material = q.stone; all[0].sqft = sqft; all[0].edge = edge; all[0].extras = q.extras;
         all[0].estimate = [lo, hi]; all[0].status = 'Range shown'; all[0].project = q.project; write(all); }
       set(4);
     };

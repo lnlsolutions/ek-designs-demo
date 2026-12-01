@@ -12,7 +12,7 @@
   chat.innerHTML =
     '<div class="ekh"><div class="av">EK</div><div><b>EK Stone Assistant</b><span>Usually replies right away</span></div><button id="ekClose" aria-label="Close">×</button></div>' +
     '<div class="ekb" id="ekBody"></div>' +
-    '<div class="ekf"><input id="ekIn" placeholder="Ask about stone, price or timing" aria-label="Message"><button id="ekSend" aria-label="Send">↑</button></div>' +
+    '<div class="ekf"><button id="ekPhoto" aria-label="Send photos of the job" title="Send photos of the job">📷</button><input id="ekIn" placeholder="Ask about stone, price or timing" aria-label="Message"><button id="ekSend" aria-label="Send">↑</button><input id="ekFile" type="file" accept="image/*" multiple hidden></div>' +
     '<div class="eknote">Free in-home measure · (480) 525-4623</div>';
   document.body.appendChild(chat);
 
@@ -37,7 +37,7 @@
     body.appendChild(row); body.scrollTop = body.scrollHeight;
   };
 
-  let lead = {}, step = 0, opened = false;
+  let lead = {}, step = 0, opened = false, shots = [], waitingName = false;
   const RATE = { Quartz: 78, Granite: 62, Marble: 92, Quartzite: 105, Porcelain: 88 };
 
   function save(status) {
@@ -49,11 +49,42 @@
     } catch (e) {}
   }
 
+  const shrink = file => new Promise(res => {
+    const fr = new FileReader();
+    fr.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 1000, s = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        res(c.toDataURL('image/jpeg', 0.62));
+      };
+      img.onerror = () => res(null); img.src = fr.result;
+    };
+    fr.onerror = () => res(null); fr.readAsDataURL(file);
+  });
+  function saveShots(name) {
+    lead.name = name;
+    try {
+      const rec = window.EK.add({ name, phone: lead.phone || '', project: lead.project || 'Kitchen',
+        material: lead.stone || 'Undecided', sqft: lead.sqft || 60, timeline: lead.timeline || '',
+        source: 'AI assistant', status: 'New', note: 'Sent ' + shots.length + ' photo(s) to the assistant', photos: shots.slice() });
+      window.EK.text(rec, 'Hi ' + name.split(' ')[0] + ', Elias at EK Designs. Got your ' + shots.length + ' photo(s). Looking at them now, I will send a range today. Want me to hold a free measure slot this week?');
+    } catch (e) {}
+    shots = []; waitingName = false;
+  }
+  function pickPhotos() {
+    const f = chat.querySelector('#ekFile');
+    if (!f) return;
+    f.value = ''; f.click();
+  }
   function greet() {
     body.innerHTML = '';
     lead = {}; step = 0;
     say('Hi, this is the EK Designs assistant. Are you pricing a countertop, or do you have a question about stone?');
-    quick([['I want a price', () => askProject()],
+    quick([['Upload photos for a quote', () => pickPhotos()],
+           ['I want a price', () => askProject()],
            ['Book a free measure', () => { lead.intent = 'measure'; askProject(); }],
            ['Quartz or granite?', () => compare()],
            ['How long does it take?', () => timing()]]);
@@ -146,10 +177,37 @@
 
   function handle(txt) {
     const t = (txt || '').trim(); if (!t) return;
-    if (step === 1) { lead.name = t; askPhone(); return; }
+    if (step === 1) {
+      lead.name = t;
+      if (waitingName) {
+        saveShots(t); step = 0;
+        say('Saved, ' + t.split(' ')[0] + '. Elias looks at the photos and sends a range today.');
+        quick([['Book the free measure', () => { location.href = 'book.html'; }], ['What does it cost?', () => askProject()]]);
+        return;
+      }
+      askPhone(); return;
+    }
     if (step === 2) { lead.phone = t; finish(); return; }
     answer(t);
   }
+
+  const fileEl = chat.querySelector('#ekFile');
+  if (fileEl) fileEl.addEventListener('change', async e => {
+    const files = [...e.target.files].slice(0, 4);
+    if (!files.length) return;
+    say(files.length === 1 ? 'Sending a photo…' : 'Sending ' + files.length + ' photos…', 'me');
+    for (const f of files) { const d = await shrink(f); if (d) shots.push({ name: f.name, data: d, kb: Math.round(d.length * 0.75 / 1024) }); }
+    if (!shots.length) { say('That file did not come through. Phone photos work best, jpg or png.'); return; }
+    if (lead.name) {
+      saveShots(lead.name);
+      say('Got them, ' + lead.name.split(' ')[0] + '. ' + shots.length + ' photo(s) are on your file and Elias will look before he calls.');
+      quick([['Book the free measure', () => { location.href = 'book.html'; }], ['What does it cost?', () => { step = 0; askProject(); }]]);
+    } else {
+      waitingName = true; step = 1;
+      say('Got ' + shots.length + ' photo(s). What name should I put on them?');
+    }
+  });
+  chat.querySelector('#ekPhoto').onclick = pickPhotos;
 
   function open() {
     chat.classList.add('open'); fab.classList.add('hide');

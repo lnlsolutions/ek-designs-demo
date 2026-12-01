@@ -160,7 +160,7 @@ tbody tr:hover{background:#FFFCF7}
       <div class="search"><span>⌕</span><input id="gSearch" placeholder="Search a client, job, invoice or ZIP" oninput="globalSearch(this.value)"></div>
       <button class="btn gold" onclick="newLeadModal()">+ New lead</button>
       <button class="btn" onclick="newQuoteModal()">+ Quote</button>
-      <div class="who"><div class="av" id="whoAv">EC</div><div><b style="color:var(--ink)" id="whoName">Elias Cruz</b><br>Owner</div></div>
+      <div class="who"><div class="av" id="whoAv">EC</div><div><b style="color:var(--ink)" id="whoName">Elias Cruz</b><br><span id="whoRole">Owner</span></div></div>
     </div>
     <div class="view" id="view"></div>
   </div>
@@ -290,7 +290,9 @@ const CAMPAIGNS=[
  {id:'c3',channel:'Local Services Ads',name:'LSA · countertop installation',status:'Active',spend:1200,impressions:0,clicks:0,leads:14,booked:8,jobs:4,revenue:21400},
  {id:'c4',channel:'Meta',name:'kitchen remodel retargeting',status:'Active',spend:900,impressions:39600,clicks:620,leads:6,booked:2,jobs:1,revenue:4800},
  {id:'c5',channel:'Nextdoor',name:'West valley neighborhood ads',status:'Paused',spend:300,impressions:8600,clicks:150,leads:4,booked:1,jobs:0,revenue:0},
- {id:'c6',channel:'Referral and builder',name:'Builder and realtor partners',status:'Active',spend:0,impressions:0,clicks:0,leads:3,booked:3,jobs:3,revenue:19700}
+ {id:'c6',channel:'Referral and builder',name:'Builder and realtor partners',status:'Active',spend:0,impressions:0,clicks:0,leads:3,booked:3,jobs:3,revenue:19700},
+ {id:'c7',channel:'TikTok',name:'tiktok slab before and after',status:'Active',spend:450,impressions:28400,clicks:410,leads:3,booked:1,jobs:1,revenue:3900},
+ {id:'c8',channel:'Instagram and Facebook',name:'ig fb retargeting, slab reveals',status:'Active',spend:600,impressions:33100,clicks:520,leads:5,booked:2,jobs:1,revenue:5200}
 ];
 const SEQUENCES=[
  {id:'s1',name:'New lead, first 10 days',trigger:'Lead created, no measure booked',status:'Active',
@@ -422,6 +424,7 @@ function mtd(){const m=TODAY.slice(0,7);
     openPipeline,invoiced,
     collected:paid.reduce((a,i)=>a+invTotals(i).total,0)};
 }
+
 /* ============ views part 1: today, leads, jobs, quotes, schedule ============ */
 const $=s=>document.querySelector(s);
 const kpiCard=(lab,val,dt,extra)=>`<div class="card kpi"><div class="lab">${lab}</div><div class="val">${val}</div><div class="dt">${dt||''}</div>${extra||''}</div>`;
@@ -515,7 +518,7 @@ function renderLeads(){
   const body=`<div class="tbl-scroll"><table><thead><tr><th>Lead</th><th>Project</th><th>Source</th><th>Stage</th><th>Next touch</th><th class="num">Range</th><th></th></tr></thead><tbody>
     ${rows.map(l=>`<tr>
       <td><div class="row"><div class="avatar">${ini(l.name)}</div><div><b>${esc(l.name)}</b><div class="tiny muted">${l.zip} · ${esc(l.city)} · ${esc(l.phone)}</div></div></div></td>
-      <td><b>${esc(l.project)}</b><div class="tiny muted">${esc(l.stone)} · ${l.sqft} sq ft · ${esc(l.edge)}</div></td>
+      <td><b>${esc(l.project)}</b><div class="tiny muted">${esc(l.stone)} · ${l.sqft} sq ft · ${esc(l.edge)}</div>${l.photos&&l.photos.length?`<span class="pill b" style="margin-top:4px;display:inline-block">${l.photos.length} photo${l.photos.length>1?'s':''}</span>`:''}</td>
       <td><span class="tiny">${esc(l.source)}</span>${l.campaign?`<div class="tiny muted">${esc(l.campaign)}</div>`:''}</td>
       <td>${stagePill(l.stage)}</td>
       <td><span class="tiny ${l.xdate&&l.xdate<=TODAY?'down':''}">${l.xdate?fmtDate(l.xdate):'—'}</span><div class="tiny muted">${l.xdate?rel(l.xdate):'not set'}</div></td>
@@ -543,6 +546,9 @@ function leadDrawer(id){
         Source: <b>${esc(l.source)}</b><br>Campaign: <b>${esc(l.campaign||'organic')}</b><br>
         Captured: <b>${fmtLong(l.created)}</b><br>Next touch: <b>${l.xdate?fmtLong(l.xdate):'not set'}</b></div></div>
     </div>
+    ${l.photos&&l.photos.length?`<div class="card" style="padding:11px;margin-bottom:12px"><div class="tiny muted" style="font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:9.5px;margin-bottom:2px">Photos they sent</div>
+      <div class="thumbs">${l.photos.map((ph,i)=>`<div class="th"><img src="${ph.data}" alt="${esc(ph.name||'photo')}" onclick="openPhoto('${l.id}',${i})" style="cursor:zoom-in"><span>${esc((ph.name||'photo').slice(0,20))}</span></div>`).join('')}</div>
+      <div class="tiny muted" style="margin-top:7px">Tap a photo to see it full size.</div></div>`:''}
     <div class="card" style="padding:11px;margin-bottom:12px"><div class="tiny muted" style="font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:9.5px;margin-bottom:5px">Notes</div>
       ${l.notes.map(n=>`<div class="tiny" style="margin-bottom:4px">· ${esc(n)}</div>`).join('')}</div>
     <div class="grid-in">
@@ -551,11 +557,41 @@ function leadDrawer(id){
       </div></div>
       <div><label>Move stage</label><div class="selrow">${STAGE_ORDER.filter(s=>s!==l.stage).map(s=>`<button onclick="setStage('${l.id}','${s}')">${s}</button>`).join('')}</div></div>
       <div><label>Quick note</label><div class="row"><input id="lnote" placeholder="What was said"><button class="btn sm" onclick="addNote('${l.id}')">Add</button></div></div>
-      <div class="row"><button class="btn sm" onclick="textLead('${l.id}')">Text them</button>
+      <div class="row"><button class="btn sm" onclick="emailQuote('${l.id}')">Email the quote</button><button class="btn sm" onclick="textLead('${l.id}')">Text them</button>
         <button class="btn sm" onclick="callLead('${l.id}')">Call them</button>
         <button class="btn sm gold" onclick="convertLead('${l.id}')">Turn into a job</button></div>
     </div>`;
   modal('Lead · '+l.name,body);
+}
+function emailQuote(id){
+  const l=LEADS.find(x=>x.id===id);if(!l)return;
+  const body=`Hi ${l.name.split(' ')[0]},
+Thanks for the photos and the measurements. Here is where your ${esc(l.project.toLowerCase())} lands.
+${esc(l.stone)}, ${l.sqft} sq ft, ${esc(l.edge)} edge: ${money(l.estimate[0])} to ${money(l.estimate[1])} installed, including template, fabrication and install.
+That range holds for 30 days. The exact number is confirmed at the free measure, because the slab you pick and the final square footage move it either way.
+If it works, reply with a day this week and I will bring the slab samples.
+Elias, EK Designs Stone Fabrication
+(480) 525-4623 · Office@ekdesignsc.net`;
+  modal('Email the quote · '+esc(l.name),`<label>To</label><input id="eq_to" value="${esc(l.email||'')}" placeholder="their email">
+    <label style="margin-top:8px">Subject</label><input id="eq_sub" value="Your ${esc(l.project)} countertop quote from EK Designs">
+    <label style="margin-top:8px">Message</label><textarea id="eq_body" rows="10" style="width:100%;font:13px/1.6 Inter,sans-serif;border:1px solid var(--line);border-radius:10px;padding:10px">${body}</textarea>
+    <div class="row" style="margin-top:10px"><button class="btn gold sm" onclick="sendQuoteEmail('${l.id}')">Send the email</button><button class="btn sm" onclick="closeModal()">Cancel</button></div>`);
+}
+function sendQuoteEmail(id){
+  const l=LEADS.find(x=>x.id===id);if(!l)return;
+  const to=($('#eq_to')||{}).value||'';
+  if(!to.trim()){toast('Add an email address first');return}
+  l.touches=l.touches||[];l.touches.push({type:'Email',at:TODAY});
+  if(l.stage==='New'||l.stage==='Contacted')l.stage='Quoted';
+  l.xdate=daysAhead(2);save();
+  log('Quote emailed to '+l.name+' at '+to);
+  closeModal();toast('Quote emailed to '+to);leadDrawer(id);
+}
+function openPhoto(id,i){
+  const l=LEADS.find(x=>x.id===id); if(!l||!l.photos||!l.photos[i])return;
+  const ph=l.photos[i];
+  modal('Photo · '+esc(l.name),`<img src="${ph.data}" alt="${esc(ph.name||'photo')}" style="width:100%;border-radius:12px;display:block">
+    <div class="tiny muted" style="margin-top:8px">${esc(ph.name||'photo')}${ph.kb?' · '+ph.kb+' KB':''} · sent with the funnel request</div>`);
 }
 function setX(id,n){const l=LEADS.find(x=>x.id===id);l.xdate=daysAhead(n);save();log('Next touch for '+l.name+' set to '+fmtLong(l.xdate));toast('Next touch '+fmtLong(l.xdate));leadDrawer(id);}
 function setStage(id,s){const l=LEADS.find(x=>x.id===id);l.stage=s;if(s==='Won')l.xdate=null;save();log(l.name+' moved to '+s);toast(l.name+' → '+s);closeModal();render();}
@@ -789,6 +825,7 @@ function saveBooking(){
     jobId:null,zip:$('#nb_zip').value||'85339',crew:$('#nb_crew').value,status:'Confirmed'});
   save();log($('#nb_type').value+' booked for '+client+' on '+fmtLong($('#nb_date').value));toast('Booked');closeModal();render();
 }
+
 /* ============ views part 2: campaigns, seo, locations, messages, team, settings ============ */
 function renderCampaigns(){
   const spend=CAMPAIGNS.reduce((a,c)=>a+c.spend,0),leads=CAMPAIGNS.reduce((a,c)=>a+c.leads,0);
@@ -826,6 +863,20 @@ function renderCampaigns(){
     <div class="note" style="margin-bottom:10px">${worst.spend?`Moving $300 a month out of ${esc(worst.name)} into ${esc(best.name)} keeps the budget flat and adds roughly ${money(Math.round(300*((best.revenue/best.spend)-(worst.revenue/worst.spend))))} of expected revenue.`:'Nothing to move right now.'}</div>
     <button class="btn gold sm" onclick="shiftBudget('${worst.id}','${best.id}',300)">Move $300 from ${esc(worst.channel)} to ${esc(best.channel)}</button>
   </div>`);
+  const CHMAP={'Google Ads':'Google Ads','LSA':'Local Services Ads','Meta':'Meta','Nextdoor':'Nextdoor','Referral':'Referral and builder',
+    'TikTok':'TikTok','Instagram':'Instagram and Facebook','Facebook':'Instagram and Facebook','Website':'Website funnel','Website funnel':'Website funnel','AI assistant':'AI assistant','Organic':'Organic'};
+  const spendByCh={};CAMPAIGNS.forEach(c=>{spendByCh[c.channel]=(spendByCh[c.channel]||0)+c.spend});
+  const srcTotals={};
+  LEADS.forEach(l=>{const k=l.source||'Website';srcTotals[k]=srcTotals[k]||{leads:0,won:0,jobs:0};srcTotals[k].leads++;if(l.stage==='Won')srcTotals[k].won++;});
+  const srcRows=Object.entries(srcTotals).sort((a,b)=>b[1].leads-a[1].leads).map(([k,v])=>{
+    const ch=CHMAP[k]||'', spend=spendByCh[ch]||0, cpl=v.leads?spend/v.leads:0;
+    return {k,v,spend,cpl,share:v.leads/LEADS.length*100};});
+  const srcPanel=panel('Where the leads come from',`<div class="tbl-scroll"><table><thead><tr><th>Source</th><th class="num">Leads</th><th class="num">Share</th><th class="num">Won</th><th class="num">Spend</th><th class="num">Cost per lead</th></tr></thead><tbody>
+    ${srcRows.map(r=>`<tr><td><b>${esc(r.k)}</b><div class="tiny muted">${CHMAP[r.k]?'paid · '+CHMAP[r.k]:'no media cost'}</div></td>
+      <td class="num">${r.v.leads}</td><td class="num">${r.share.toFixed(0)}%</td><td class="num">${r.v.won}</td>
+      <td class="num">${r.spend?money(r.spend):'—'}</td><td class="num">${r.spend?money(r.cpl):'—'}</td></tr>`).join('')}
+    </tbody></table></div>
+    <div style="padding:12px 14px"><div class="note">Paid channels carry the spend, so cost per lead only appears where there is media behind the lead. Referral and builder leads arrive at no media cost, which is why the return on that line is the best in the book.</div></div>`,'','tight');
   const seqs=panel('Drip campaigns',`<div style="padding:14px">${SEQUENCES.map(s=>`
     <div class="card" style="padding:12px;margin-bottom:10px">
       <div class="row"><div><b>${esc(s.name)}</b><div class="tiny muted">${esc(s.trigger)}</div></div><div class="sp"></div>
@@ -840,7 +891,7 @@ function renderCampaigns(){
         <span class="tiny muted" style="width:44px;flex:none">day ${st.d}</span>
         <span class="tiny" style="color:var(--ink2)">${esc(st.text)}</span></div>`).join('')}</div>
     </div>`).join('')}</div>`);
-  return kpis+`<div style="margin-top:14px">${table}</div><div class="cards g2" style="align-items:start"><div>${move}</div><div>${seqs}</div></div>`;
+  return kpis+`<div style="margin-top:14px">${table}</div><div style="margin-top:14px">${srcPanel}</div><div class="cards g2" style="align-items:start"><div>${move}</div><div>${seqs}</div></div>`;
 }
 function editSpend(id){const c=CAMPAIGNS.find(x=>x.id===id);
   const body=`<label>Monthly budget for ${esc(c.name)}</label><input id="es_spend" type="number" value="${c.spend}">
@@ -1021,6 +1072,7 @@ function saveBiz(){BIZ.name=$('#st_name').value;BIZ.phone=$('#st_phone').value;B
   save();log('Business details updated');toast('Saved');}
 function saveRates(){save();log('Stone pricing table updated');toast('Pricing updated everywhere');}
 function resetDemo(){try{localStorage.removeItem(STORE)}catch(e){};location.reload();}
+
 /* ============ EK Agent: chat, answers from real records, actions behind approval ============ */
 let AGENT=[{from:'agent',text:"Morning Elias. I have the shop open. Ask me anything about the book, or tell me what to get done and I will draft it for your approval."}];
 const VIEW_META={today:['Dashboard','Everything happening in the shop today'],agent:['EK Agent','Ask, draft and approve without leaving the screen'],
@@ -1119,6 +1171,12 @@ function respond(q,raw){
   if(/text|message|email|reach/.test(q))return {text:'Tell me who and what to say, or say "follow-up texts" and I will write them from the record. Everything waits for your approval before it sends.'};
   if(/lead|how many|conversion/.test(q))
     return {text:`${LEADS.length} leads on the board: ${LEADS.filter(l=>l.stage==='New').length} new, ${LEADS.filter(l=>l.stage==='Contacted').length} contacted, ${LEADS.filter(l=>['Measure booked','Measured'].includes(l.stage)).length} booked a measure, ${LEADS.filter(l=>l.stage==='Won').length} won. That is ${Math.round(LEADS.filter(l=>l.stage==='Won').length/LEADS.length*100)}% closed from every inquiry.`};
+  if(/where.*(lead|come|came|from)|source|attribut|channel/.test(q)){
+    const t={};LEADS.forEach(l=>{t[l.source||'Website']=(t[l.source||'Website']||0)+1});
+    const top=Object.entries(t).sort((a,b)=>b[1]-a[1]);
+    const paid=CAMPAIGNS.reduce((a,c)=>a+c.spend,0);
+    return {text:`Leads by source: ${top.map(([k,v])=>k+' '+v).join(', ')}. ${top[0][0]} leads the book at ${Math.round(top[0][1]/LEADS.length*100)}% of every inquiry. ${money(paid)} of media sits behind the paid lines, so the blended cost per lead is ${money(paid/LEADS.length)}; referral and builder leads cost nothing in media and close best.`,};
+  }
   if(/quote|estimate|price/.test(q))
     return {text:`Quotes price at ${Object.entries(RATE).map(([s,r])=>s+' $'+r).join(', ')} per square foot installed. A 60 sq ft kitchen runs ${money(60*78)} to ${money(60*92)} depending on the stone, plus the ${money(650)} fabrication and install line.`};
   return {text:"I can pull any number in this dashboard or draft the work. Try: who needs a follow-up, what is my cost per lead, which campaign is wasting money, draft an invoice, or how are we ranking on Google."};
@@ -1146,6 +1204,7 @@ function approvePending(id){
   log('Approved: '+p.title);save();toast('Approved and done');render();
 }
 function rejectPending(id){const p=PENDING.find(x=>x.id===id);PENDING=PENDING.filter(x=>x.id!==id);log('Dismissed: '+(p?p.title:''));save();render();}
+
 /* ============ boot, routing, modals, search ============ */
 let CURRENT='today';
 const RENDER={today:renderToday,agent:renderAgent,leads:renderLeads,jobs:renderJobs,quotes:renderQuotes,
@@ -1207,7 +1266,7 @@ function mergeWeb(){
       source:w.source||'Website',campaign:'',project:w.project||'Kitchen',stone,sqft,edge:w.edge||'Eased',stage,
       created:w.createdAt||TODAY,xdate:TODAY,
       estimate:w.estimate||[Math.round(sqft*RATE[stone]*0.9/100)*100,Math.round(sqft*RATE[stone]*1.15/100)*100],
-      notes:[w.note||'Came in from the website'],touches:[]});
+      notes:[w.note||'Came in from the website'],touches:[],photos:w.photos||[]});
     added++;
   });
   let wb=[];try{wb=JSON.parse(localStorage.getItem('ek_bookings_v1')||'[]')}catch(e){}
@@ -1218,17 +1277,32 @@ function mergeWeb(){
     BOOKINGS.push({id:b.id||uid('B-'),type:b.type||'Measure',date:b.date,time:b.time||'10:30 AM',client:b.name,jobId:null,zip:z,crew:'Marco',status:'Confirmed'});
     booked++;
   });
-  if(added||booked){save();log(added+' lead(s) and '+booked+' booking(s) arrived from the website');}
-  return {added,booked};
+  let msgs=0;let wm=[];try{wm=JSON.parse(localStorage.getItem('ek_msgs_v1')||'[]')}catch(e){}
+  wm.forEach(m=>{
+    if(!m||!m.with)return;
+    if(MESSAGES.some(x=>x.with===m.with&&x.msgs&&m.msgs&&x.msgs[0]&&x.msgs[0].text===m.msgs[0].text))return;
+    MESSAGES.unshift({id:m.id||uid('M-'),with:m.with,channel:m.channel||'SMS',unread:0,msgs:m.msgs||[]});
+    msgs++;
+  });
+  if(added||booked||msgs){save();log(added+' lead(s), '+booked+' booking(s) and '+msgs+' auto follow-up(s) arrived from the website');}
+  return {added,booked,msgs};
 }
-/* gate */
+/* gate: owner and manager share one dashboard, each with their own code */
+const ROLES={'ek2026':{who:'Elias Cruz',role:'Owner',ini:'EC'},'ekmgr2026':{who:'Shop manager',role:'Manager',ini:'SM',greet:'Manager'}};
+function applyRole(code){
+  const r=ROLES[code]||ROLES.ek2026;
+  const n=document.getElementById('whoName'),ro=document.getElementById('whoRole'),a=document.getElementById('whoAv');
+  if(n)n.textContent=r.who; if(ro)ro.textContent=r.role; if(a)a.textContent=r.ini;
+}
 function unlock(){
-  const v=(document.getElementById('gateCode')||{}).value||'';
-  if(v.trim()==='ek2026'){try{sessionStorage.setItem('ek_auth','1')}catch(e){}
-    document.getElementById('ekGate').style.display='none';toast('Welcome back, Elias')}
+  const el=document.getElementById('gateCode'),v=((el&&el.value)||'').trim().toLowerCase();
+  if(ROLES[v]){try{sessionStorage.setItem('ek_auth',v)}catch(e){}
+    applyRole(v);
+    const g=document.getElementById('ekGate');if(g)g.style.display='none';
+    toast('Welcome back, '+(ROLES[v].greet||ROLES[v].who.split(' ')[0]));}
   else{toast('That code is not right');}
 }
-try{if(sessionStorage.getItem('ek_auth')==='1'){const g=document.getElementById('ekGate');if(g)g.style.display='none'}}catch(e){}
+try{const a=sessionStorage.getItem('ek_auth');if(a&&ROLES[a]){const g=document.getElementById('ekGate');if(g)g.style.display='none';applyRole(a)}}catch(e){}
 /* boot */
 load();
 const __web=mergeWeb();
@@ -1237,5 +1311,6 @@ const start=(location.hash||'#today').slice(1);
 go(RENDER[start]?start:'today');
 /* keep the demo honest: recompute badges on focus */
 window.addEventListener('focus',()=>{const nb=document.getElementById('navBadge');if(nb)nb.textContent=PENDING.length});
+
 </script>
 </body></html>
