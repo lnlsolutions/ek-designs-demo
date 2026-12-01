@@ -2,100 +2,1230 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lead Dashboard | EK Designs</title>
-<meta name="description" content="Leads captured by the EK Designs website and AI assistant.">
+<title>EK Designs · Owner Dashboard</title>
+<meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/brand.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --cream:#FAF7F2;--cream2:#F4EEE3;--panel:#fff;--ink:#241F18;--ink2:#3C342A;--muted:#6F6558;
+ --gold:#B08A4F;--gold2:#D8B579;--gold3:#8C6B36;--line:#E8E0D2;--line2:#F0EAE0;
+ --bg:#F7F4EE;--green:#2F7D54;--greenbg:#EAF6EF;--amber:#8A5A00;--amberbg:#FDF3DC;--red:#A3271F;--redbg:#FBEAE8;--blue:#2C5C8F;--bluebg:#EAF1F8;
+ --shadow:0 10px 30px rgba(36,31,24,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#C7AE85;box-shadow:0 0 0 3px rgba(176,138,79,.12)}
+label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.shell{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
+/* rail */
+.rail{background:var(--ink);color:#F7F1E6;padding:16px 12px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.rail .brand{display:flex;align-items:center;gap:10px;padding:6px 8px 16px}
+.rail .mk{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241B0C;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:14px;letter-spacing:.02em}
+.rail .brand b{font-family:'Playfair Display',serif;font-size:15px;letter-spacing:.06em;display:block;line-height:1.1}
+.rail .brand span{font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}
+.rail .grp{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#8B7F6C;font-weight:800;padding:14px 10px 6px}
+.rail a.nav{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;font-size:12.8px;color:#D9D0C1;font-weight:500;margin-bottom:1px;position:relative}
+.rail a.nav:hover{background:rgba(255,255,255,.06);color:#fff}
+.rail a.nav.on{background:rgba(216,181,121,.16);color:#fff;font-weight:700}
+.rail a.nav.on:before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;background:var(--gold2);border-radius:0 3px 3px 0}
+.rail a.nav i{font-style:normal;width:16px;text-align:center;opacity:.9;font-size:13px}
+.rail .badge{margin-left:auto;background:var(--gold2);color:#241B0C;font-size:9.5px;font-weight:800;border-radius:999px;padding:1px 6px}
+.rail .foot{padding:14px 10px 4px;font-size:10px;color:#8B7F6C;line-height:1.5;border-top:1px solid rgba(255,255,255,.09);margin-top:12px}
+/* main */
+.main{min-width:0;display:flex;flex-direction:column}
+.top{background:rgba(247,244,238,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 22px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:30}
+.top h1{font-family:'Playfair Display',serif;font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.top .sub{font-size:11.5px;color:var(--muted)}
+.top .sp{flex:1}
+.top .search{position:relative;width:280px}
+.top .search input{padding-left:30px;background:#fff}
+.top .search span{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:12px}
+.who{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted)}
+.who .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241B0C;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px}
+.view{padding:18px 22px 40px;flex:1}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:9px;padding:8px 13px;font-size:12.5px;font-weight:700;transition:.15s}
+.btn:hover{border-color:#D6C6AB;background:#FFFDF9}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));border-color:transparent;color:#241B0C;box-shadow:0 6px 16px rgba(176,138,79,.28)}
+.btn.gold:hover{filter:brightness(1.04)}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.sm{padding:5px 10px;font-size:11.5px;border-radius:7px}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* cards */
+.cards{display:grid;gap:12px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi .lab{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800;display:flex;align-items:center;gap:5px}
+.kpi .val{font-family:'Playfair Display',serif;font-size:26px;font-weight:600;line-height:1.1;margin-top:6px;letter-spacing:-.01em}
+.kpi .dt{font-size:11px;color:var(--muted);margin-top:4px}
+.up{color:var(--green);font-weight:700}.down{color:var(--red);font-weight:700}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.panel>.hd{padding:11px 15px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:9px;background:#FDFBF7}
+.panel>.hd h2{font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:#2B241B}
+.panel>.bd{padding:14px}
+.panel>.bd.tight{padding:0}
+.pill{font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2.5px 7px;border-radius:999px;background:#F1EBE0;color:#6F6558;white-space:nowrap}
+.pill.g{background:var(--greenbg);color:var(--green)}.pill.a{background:var(--amberbg);color:var(--amber)}
+.pill.r{background:var(--redbg);color:var(--red)}.pill.b{background:var(--bluebg);color:var(--blue)}
+.pill.gold{background:rgba(216,181,121,.24);color:var(--gold3)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:12.3px}
+th{text-align:left;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:800;padding:9px 13px;background:#FBF8F3;border-bottom:1px solid var(--line)}
+td{padding:9px 13px;border-bottom:1px solid var(--line2);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#FFFCF7}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.mono{font-variant-numeric:tabular-nums}
+.tbl-scroll{overflow-x:auto}
+/* misc */
+.row{display:flex;align-items:center;gap:8px}
+.sp{flex:1}
+.muted{color:var(--muted)}
+.tiny{font-size:11px}
+.note{font-size:11.5px;color:var(--muted);line-height:1.55}
+.empty{padding:26px;text-align:center;color:var(--muted);font-size:12px}
+.bar{height:7px;border-radius:99px;background:#F0E9DC;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.bar.g>i{background:linear-gradient(90deg,#7BC79B,#2F7D54)}
+.hstack{display:flex;gap:6px;flex-wrap:wrap}
+.avatar{width:26px;height:26px;border-radius:50%;background:var(--cream2);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:var(--gold3)}
+.selrow{display:flex;gap:6px;flex-wrap:wrap}
+.selrow button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 9px;font-size:11px;font-weight:600;color:var(--ink2)}
+.selrow button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid-in{display:grid;gap:10px}
+/* responsive */
+@media(max-width:1040px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:sticky;top:0;height:auto;display:flex;align-items:center;gap:4px;overflow-x:auto;padding:9px 10px;z-index:40}
+  .rail .brand,.rail .grp,.rail .foot{display:none}
+  .rail a.nav{white-space:nowrap;padding:7px 11px;font-size:12px}
+  .rail a.nav.on:before{display:none}
+  .rail a.nav.on{background:rgba(216,181,121,.22)}
+  .top{flex-wrap:wrap;padding:10px 14px;gap:8px}
+  .top .search{width:100%;order:5}
+  .who{display:none}
+  .view{padding:12px 12px 34px}
+  .g6,.g5,.g4{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:1fr}
+  .cards{gap:9px}
+  .cards[style*="1.45fr"],.bd[style*="290px"]{grid-template-columns:1fr !important}
+  .panel>.bd[style*="grid-template-columns"]{display:block !important}
+  .kpi .val{font-size:22px}
+}
+@media(max-width:520px){
+  .g6,.g5,.g4,.g2{grid-template-columns:1fr}
+}
+</style>
 </head><body>
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="index.html"><b>EK DESIGNS</b><span>Stone Fabrication</span></a>
-    <nav class="links" id="navlinks">
-      <a href="index.html">Home</a>
-      <a href="services.html">Services</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="process.html">Process</a>
-      <a href="quote.html">Free Quote</a>
-      <a href="admin.html" style="color:#B08A4F">Client Dashboard</a>
-    </nav>
-    <div class="hnav">
-      <a class="hphone" href="tel:+14805254623">(480) 525-4623</a>
-      <a class="btn btn--gold btn--sm" href="quote.html">Get My Free Quote</a>
-      <button class="burger" id="burger" aria-label="Menu">☰</button>
+<div id="ekGate" style="position:fixed;inset:0;z-index:200;background:linear-gradient(150deg,#241F18,#3C342A);display:flex;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#FAF7F2;border-radius:16px;padding:26px;max-width:390px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.35)">
+    <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#D8B579,#B08A4F);color:#241B0C;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;margin-bottom:12px">EK</div>
+    <div style="font-family:'Playfair Display',serif;font-size:21px;font-weight:600">EK Designs dashboard</div>
+    <div class="tiny muted" style="margin:6px 0 14px">Owner access. Leads, jobs, invoices, campaigns and the agent. Demo data only, no real client records.</div>
+    <label>Access code</label><input id="gateCode" placeholder="Enter code" onkeydown="if(event.key==='Enter')unlock()">
+    <button class="btn gold" style="width:100%;margin-top:11px" onclick="unlock()">Open dashboard</button>
+    <div class="tiny muted" style="margin-top:10px;text-align:center">Back to <a href="index.html" style="color:#8C6B36;font-weight:700">ekdesignsc.net</a></div>
+  </div></div>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand"><div class="mk">EK</div><div><b>EK DESIGNS</b><span>Stone Fabrication</span></div></div>
+    <div class="grp">Today</div>
+    <a class="nav" data-v="today"><i>▦</i>Dashboard</a>
+    <a class="nav" data-v="agent"><i>✦</i>EK Agent <span class="badge" id="navBadge">0</span></a>
+    <div class="grp">Pipeline</div>
+    <a class="nav" data-v="leads"><i>◈</i>Leads <span class="badge" id="navLeads">0</span></a>
+    <a class="nav" data-v="jobs"><i>▤</i>Jobs</a>
+    <a class="nav" data-v="quotes"><i>✎</i>Quotes &amp; Invoices</a>
+    <a class="nav" data-v="booking"><i>▣</i>Schedule</a>
+    <div class="grp">Growth</div>
+    <a class="nav" data-v="campaigns"><i>◈</i>Campaigns</a>
+    <a class="nav" data-v="seo"><i>⌕</i>SEO &amp; Local</a>
+    <a class="nav" data-v="locations"><i>◎</i>Locations</a>
+    <div class="grp">Operations</div>
+    <a class="nav" data-v="messages"><i>◍</i>Messages</a>
+    <a class="nav" data-v="team"><i>☗</i>Team</a>
+    <a class="nav" data-v="settings"><i>⚙</i>Settings</a>
+    <div class="foot">Shop 5800 S 67th Ave<br>Laveen, AZ 85339<br><span id="railSync">Local demo data</span></div>
+  </aside>
+  <div class="main">
+    <div class="top">
+      <div><h1 id="vTitle">Dashboard</h1><div class="sub" id="vSub">Everything happening in the shop today</div></div>
+      <div class="sp"></div>
+      <div class="search"><span>⌕</span><input id="gSearch" placeholder="Search a client, job, invoice or ZIP" oninput="globalSearch(this.value)"></div>
+      <button class="btn gold" onclick="newLeadModal()">+ New lead</button>
+      <button class="btn" onclick="newQuoteModal()">+ Quote</button>
+      <div class="who"><div class="av" id="whoAv">EC</div><div><b style="color:var(--ink)" id="whoName">Elias Cruz</b><br>Owner</div></div>
     </div>
+    <div class="view" id="view"></div>
   </div>
-</header>
-
-<section style="padding-bottom:26px"><div class="wrap">
-  <div class="eyebrow">Client dashboard</div>
-  <h1 style="font-size:44px">Leads from the site.</h1>
-  <p class="muted" style="max-width:600px;margin-top:12px">Everything the website and the AI assistant capture lands here, with what they asked for and where it came from. This is the piece that stops inquiries from dying in an inbox.</p>
-</div></section>
-
-<section style="padding-top:0"><div class="wrap">
-  <div class="kpis">
-    <div class="kpi"><b id="kTotal">0</b><span>Total leads</span></div>
-    <div class="kpi"><b id="kMeasure">0</b><span>Measures booked</span></div>
-    <div class="kpi"><b id="kQuote">0</b><span>Quotes sent</span></div>
-    <div class="kpi"><b id="kRate">0%</b><span>Moving forward</span></div>
-  </div>
-  <table>
-    <thead><tr><th>Name</th><th>Project</th><th>Timeline</th><th>Source</th><th>Status</th><th>Date</th></tr></thead>
-    <tbody id="leadRows"></tbody>
-  </table>
-  <p class="muted" style="font-size:12.5px;margin-top:14px">Demo data stored in this browser. On the live build this connects to the CRM, texts the lead automatically, and adds the follow-up to the team's daily queue.</p>
-</div></section>
-
-<footer>
-  <div class="wrap">
-    <div class="fgrid">
-      <div>
-        <a class="logo" href="index.html" style="margin-bottom:14px"><b style="color:#F7F0E3">EK DESIGNS</b><span style="color:#D8B579">Stone Fabrication</span></a>
-        <p>Custom quartz, granite, marble and porcelain countertops — measured, fabricated and installed by one team across the Phoenix valley.</p>
-        <p style="margin-top:12px">ROC #23306614 · Licensed, bonded and insured</p>
-      </div>
-      <div>
-        <h4>Services</h4>
-        <p><a href="services.html">Kitchen countertops</a></p>
-        <p><a href="services.html">Bathroom vanities</a></p>
-        <p><a href="services.html">Fireplaces and walls</a></p>
-        <p><a href="services.html">Outdoor kitchens</a></p>
-        <p><a href="services.html">Commercial and builder</a></p>
-      </div>
-      <div>
-        <h4>Company</h4>
-        <p><a href="gallery.html">Project gallery</a></p>
-        <p><a href="process.html">Our process</a></p>
-        <p><a href="quote.html">Free quote</a></p>
-        <p><a href="admin.html">Client dashboard</a></p>
-      </div>
-      <div>
-        <h4>Visit or call</h4>
-        <p>5800 S 67th Ave<br>Laveen, AZ 85339</p>
-        <p style="margin-top:10px"><a href="tel:+14805254623">(480) 525-4623</a></p>
-        <p><a href="mailto:Office@ekdesignsc.net">Office@ekdesignsc.net</a></p>
-        <p style="margin-top:10px">Mon to Fri 8am to 5pm<br>Saturday by appointment</p>
-      </div>
-    </div>
-    <div class="fbot">
-      <span>© 2026 EK Designs Stone Fabrication. All rights reserved.</span>
-      <span>Website design and automation by LNL Solutions</span>
-    </div>
-  </div>
-</footer>
-
-<button id="ekFab" aria-label="Chat with EK Designs">💬</button>
-<div id="ekChat">
-  <div class="ekh">
-    <div class="av">EK</div>
-    <div><b>EK Designs Assistant</b><span>Replies in under a minute</span></div>
-    <button aria-label="Close">×</button>
-  </div>
-  <div class="ekb"></div>
-  <div class="ekf"><input placeholder="Type your message..."><button aria-label="Send">↑</button></div>
-  <div class="eknote">Instant answers · Free in-home measure</div>
 </div>
-<script src="assets/js/site.js"></script>
+<div id="modalHost"></div>
+<div id="toastHost" style="position:fixed;right:18px;bottom:18px;z-index:120;display:flex;flex-direction:column;gap:8px;align-items:flex-end"></div>
+<script>
+/* ============ EK Designs owner dashboard · data layer ============ */
+const TODAY='2026-11-30';
+const BIZ={name:'EK Designs Stone Fabrication',phone:'(480) 525-4623',email:'Office@ekdesignsc.net',
+  addr:'5800 S 67th Ave, Laveen, AZ 85339',roc:'ROC #23306614',hours:'Mon to Fri 8 to 5, Saturday by appointment'};
+const RATE={Quartz:78,Granite:62,Marble:92,Quartzite:105,Porcelain:88};
+const money=n=>'$'+Math.round(n||0).toLocaleString('en-US');
+const k=n=>n>=1000?(n/1000).toFixed(1).replace('.0','')+'k':String(n);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=p=>p+Math.floor(1000+Math.random()*9000);
+const d2=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const daysAgo=n=>{const d=d2(TODAY);d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};
+const daysAhead=n=>{const d=d2(TODAY);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const fmtDate=s=>{if(!s)return '—';const d=d2(s);return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+const fmtLong=s=>{if(!s)return '—';const d=d2(s);return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})};
+const rel=s=>{if(!s)return '—';const n=Math.round((d2(s)-d2(TODAY))/86400000);
+  if(n===0)return 'today';if(n===1)return 'tomorrow';if(n===-1)return 'yesterday';
+  return n>0?('in '+n+' days'):(Math.abs(n)+' days ago')};
+const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+
+/* leads: name|phone|zip|city|source|campaign|project|stone|sqft|edge|stage|daysAgo|notes */
+const LEAD_RAW=[
+ ['Melissa Tran','(480) 555-0142','85234','Gilbert','Google Ads','quartz-phx','Kitchen','Quartz',62,'Waterfall','Quoted',3,'Island 9ft plus perimeter, white with soft veining'],
+ ['Dave Romero','(623) 555-0188','85323','Avondale','Google Ads','outdoor-az','Outdoor kitchen','Granite',38,'Eased','Measure booked',2,'BBQ island, wants dark speckle for the heat'],
+ ['Sandra Kim','(602) 555-0119','85253','Paradise Valley','Organic','','Fireplace','Marble',26,'Mitered','New',1,'Bookmatched wall, 12ft ceiling'],
+ ['Tony Alvarez','(480) 555-0173','85226','Chandler','LSA','lsa-countertops','Kitchen','Quartz',71,'Waterfall','Measured',6,'Full gut remodel, cabinets set next week'],
+ ['Priya Raman','(602) 555-0164','85018','Phoenix','Meta','meta-retarget','Bathroom','Quartz',18,'Eased','Contacted',4,'Two vanities, wants matte finish'],
+ ['Greg Whitfield','(480) 555-0131','85251','Scottsdale','Referral','','Kitchen','Quartzite',84,'Mitered','Won',9,'Referred by the Hendersons, high-end build'],
+ ['Nicole Barnes','(623) 555-0195','85338','Goodyear','Google Ads','quartz-phx','Kitchen','Quartz',58,'Eased','Quoted',5,'Wants to compare three slabs in the showroom'],
+ ['Hector Salas','(602) 555-0157','85035','Phoenix','Nextdoor','nextdoor-w','Kitchen','Granite',49,'Bullnose','New',1,'Budget conscious, existing cabinets stay'],
+ ['Amanda Fields','(480) 555-0186','85295','Gilbert','LSA','lsa-countertops','Bathroom','Marble',22,'Eased','Measure booked',2,'Master bath, wants veined marble'],
+ ['Ray Delgado','(602) 555-0128','85041','Phoenix','Organic','','Kitchen','Quartz',66,'Waterfall','Quoted',8,'Builder flip, needs it fast'],
+ ['Stephanie Lund','(480) 555-0149','85254','Scottsdale','Meta','meta-retarget','Kitchen','Porcelain',73,'Mitered','Measured',7,'Large format porcelain, thin profile'],
+ ['Marcus Reed','(623) 555-0112','85345','Peoria','Google Ads','outdoor-az','Outdoor kitchen','Granite',31,'Eased','Contacted',3,'Pool house bar top'],
+ ['Carla Nguyen','(602) 555-0178','85032','Phoenix','Referral','','Kitchen','Quartz',54,'Eased','Won',12,'Referred by her sister in Moon Valley'],
+ ['Ben Ortiz','(480) 555-0137','85202','Mesa','Nextdoor','nextdoor-e','Bathroom','Quartz',16,'Eased','Lost',14,'Went with a builder package'],
+ ['Yolanda Pierce','(602) 555-0191','85042','Phoenix','Organic','','Kitchen','Granite',61,'Bullnose','New',0,'Asked for a range before a measure'],
+ ['Derek Fong','(480) 555-0155','85281','Tempe','LSA','lsa-countertops','Kitchen','Quartz',47,'Eased','Quoted',6,'Condo, tight elevator access'],
+ ['Renee Alvarado','(623) 555-0168','85339','Laveen','Google Ads','quartz-phx','Kitchen','Quartz',69,'Waterfall','Measure booked',1,'Neighbor of the shop, saw the yard'],
+ ['Owen Blake','(480) 555-0122','85142','Queen Creek','Meta','meta-retarget','Kitchen','Quartzite',92,'Mitered','Measured',10,'New build, 3 slabs, bookmatched island'],
+ ['Tasha Moore','(602) 555-0183','85016','Phoenix','Organic','','Bathroom','Quartz',19,'Eased','Contacted',5,'Powder room plus laundry'],
+ ['Frank Vasquez','(480) 555-0146','85210','Mesa','Google Ads','outdoor-az','Outdoor kitchen','Granite',29,'Eased','Quoted',11,'Wants a travertine look but durable'],
+ ['Julie Chen','(480) 555-0174','85233','Gilbert','Referral','','Kitchen','Quartz',64,'Waterfall','Won',16,'Repeat client, second home'],
+ ['Sam Kowalski','(602) 555-0139','85021','Phoenix','Nextdoor','nextdoor-w','Kitchen','Granite',52,'Bullnose','Lost',18,'Price shopped, took the lowest bid'],
+ ['Alicia Moreno','(623) 555-0151','85392','Avondale','LSA','lsa-countertops','Kitchen','Quartz',57,'Eased','Measured',4,'Wants to keep the existing sink'],
+ ['Brent Holloway','(480) 555-0162','85258','Scottsdale','Meta','meta-retarget','Fireplace','Marble',24,'Mitered','New',1,'Two-sided fireplace'],
+ ['Dana Whitaker','(602) 555-0117','85014','Phoenix','Google Ads','quartz-phx','Kitchen','Quartz',60,'Waterfall','Quoted',7,'Needs a 30 day install window'],
+ ['Luis Ferreira','(480) 555-0193','85225','Chandler','Organic','','Bathroom','Quartzite',21,'Eased','Measure booked',2,'Guest bath refresh'],
+ ['Kim Porter','(623) 555-0181','85308','Glendale','Referral','','Kitchen','Quartz',55,'Eased','Won',21,'Referred by a builder partner'],
+ ['Ed Nunez','(602) 555-0126','85009','Phoenix','Nextdoor','nextdoor-w','Kitchen','Granite',44,'Bullnose','Contacted',6,'Wants the cheapest option that lasts'],
+ ['Paula Sanders','(480) 555-0158','85249','Chandler','LSA','lsa-countertops','Kitchen','Quartz',68,'Waterfall','Quoted',9,'Comparing two fabricators this week'],
+ ['Chris Vaughn','(602) 555-0144','85045','Phoenix','Google Ads','quartz-phx','Kitchen','Quartz',72,'Mitered','New',0,'Came in from the funnel at 8am']
+];
+const STAGE_ORDER=['New','Contacted','Measure booked','Measured','Quoted','Won','Lost'];
+
+let LEADS=LEAD_RAW.map((r,i)=>{
+  const [name,phone,zip,city,source,campaign,project,stone,sqft,edge,stage,ago,notes]=r;
+  const lo=Math.round(sqft*RATE[stone]*0.9/100)*100, hi=Math.round(sqft*RATE[stone]*1.15/100)*100;
+  return {id:'L-'+(1051+i),name,phone,zip,city,source,campaign,project,stone,sqft,edge,stage,
+    created:daysAgo(ago),xdate:stage==='Lost'?null:daysAhead(stage==='New'?0:2+((i*3)%9)),
+    estimate:[lo,hi],notes:[notes],touches:[],email:name.toLowerCase().replace(/[^a-z]+/g,'.')+'@example.com'};
+});
+
+/* jobs: client|zip|city|project|stone|sqft|edge|stage|measureAgo|installIn|crew */
+const JOB_RAW=[
+ ['Greg Whitfield','85251','Scottsdale','Kitchen','Quartzite',84,'Mitered','Fabrication',-12,9,'Luis'],
+ ['Carla Nguyen','85032','Phoenix','Kitchen','Quartz',54,'Eased','Install scheduled',-16,3,'Danny'],
+ ['Julie Chen','85233','Gilbert','Kitchen','Quartz',64,'Waterfall','Install scheduled',-19,5,'Danny'],
+ ['Kim Porter','85308','Glendale','Kitchen','Quartz',55,'Eased','Installed',-24,-2,'Danny'],
+ ['Tony Alvarez','85226','Chandler','Kitchen','Quartz',71,'Waterfall','Quote sent',-5,0,''],
+ ['Stephanie Lund','85254','Scottsdale','Kitchen','Porcelain',73,'Mitered','Template',-7,14,'Marco'],
+ ['Owen Blake','85142','Queen Creek','Kitchen','Quartzite',92,'Mitered','Approved',-9,18,'Luis'],
+ ['Amanda Fields','85295','Gilbert','Bathroom','Marble',22,'Eased','Measure booked',-2,21,'Marco'],
+ ['Dave Romero','85323','Avondale','Outdoor kitchen','Granite',38,'Eased','Measured',-3,17,'Marco'],
+ ['Derek Fong','85281','Tempe','Kitchen','Quartz',47,'Eased','Quote sent',-6,0,''],
+ ['Alicia Moreno','85392','Avondale','Kitchen','Quartz',57,'Eased','Approved',-4,20,'Luis'],
+ ['Luis Ferreira','85225','Chandler','Bathroom','Quartzite',21,'Eased','Measure booked',-2,24,'Marco'],
+ ['Renee Alvarado','85339','Laveen','Kitchen','Quartz',69,'Waterfall','Measured',-1,19,'Marco'],
+ ['Paula Sanders','85249','Chandler','Kitchen','Quartz',68,'Waterfall','Quote sent',-9,0,''],
+ ['Ray Delgado','85041','Phoenix','Kitchen','Quartz',66,'Waterfall','Approved',-8,16,'Luis'],
+ ['Nicole Barnes','85338','Goodyear','Kitchen','Quartz',58,'Eased','Quoted',-5,0,''],
+ ['Hector Salas','85035','Phoenix','Kitchen','Granite',49,'Bullnose','Approved',-6,22,'Luis'],
+ ['Melissa Tran','85234','Gilbert','Kitchen','Quartz',62,'Waterfall','Installed',-28,-9,'Danny'],
+ ['Sandra Kim','85253','Paradise Valley','Fireplace','Marble',26,'Mitered','Installed',-31,-14,'Danny'],
+ ['Brent Holloway','85258','Scottsdale','Fireplace','Marble',24,'Mitered','Installed',-33,-18,'Danny'],
+ ['Marcus Reed','85345','Peoria','Outdoor kitchen','Granite',31,'Eased','Installed',-26,-7,'Danny'],
+ ['Frank Vasquez','85210','Mesa','Outdoor kitchen','Granite',29,'Eased','Installed',-29,-11,'Danny'],
+ ['Priya Raman','85018','Phoenix','Bathroom','Quartz',18,'Eased','Installed',-35,-21,'Danny'],
+ ['Yolanda Pierce','85042','Phoenix','Kitchen','Granite',61,'Bullnose','Installed',-40,-25,'Danny']
+];
+let JOBS=JOB_RAW.map((r,i)=>{
+  const [client,zip,city,project,stone,sqft,edge,stage,measureAgo,installIn,crew]=r;
+  const value=Math.round(sqft*RATE[stone]/10)*10;
+  const lead=LEADS.find(l=>l.name===client);
+  return {id:'J-'+(3100+i),client,zip,city,project,stone,sqft,edge,value,stage,
+    phone:lead?lead.phone:'(602) 555-01'+String(10+i).slice(-2),
+    address:(100+((i*37)%800))+' '+['S 4th Ave','W Baseline Rd','E Indian School Rd','N Central Ave','S Gilbert Rd','W Camelback Rd'][i%6],
+    measure:daysAgo(Math.abs(measureAgo)),
+    install:installIn?daysAhead(installIn):null,
+    created:daysAgo(Math.abs(measureAgo)+2),crew,leadId:lead?lead.id:null};
+});
+const STAGE_FLOW=['Measure booked','Measured','Template','Approved','Fabrication','Install scheduled','Installed','Invoiced','Paid'];
+const stageIdx=s=>{const i=STAGE_FLOW.indexOf(s);return i<0?(s==='Quote sent'?1:0):i};
+
+/* invoices derived from installed jobs plus a few paid this month */
+let INVOICES=[];
+JOBS.filter(j=>['Installed','Invoiced','Paid'].includes(j.stage)).forEach((j,i)=>{
+  const paid=j.stage==='Paid'||j.stage==='Installed';
+  INVOICES.push({id:'INV-'+(700+i),no:'EK-'+(20260+i),jobId:j.id,client:j.client,
+    items:[{desc:j.stone+' '+j.project.toLowerCase()+' countertops, '+j.sqft+' sq ft, '+j.edge.toLowerCase()+' edge',qty:j.sqft,rate:RATE[j.stone]},
+           {desc:'Template, fabrication and installation',qty:1,rate:650}],
+    tax_pct:8.1,deposit:Math.round(j.value*0.5),status:paid?'Paid':'Sent',
+    issued:daysAgo(6+i*3),due:daysAhead(8-i),paid_at:paid?daysAgo(2+i*2):null});
+});
+INVOICES.push({id:'INV-712',no:'EK-20271',jobId:'J-3103',client:'Julie Chen',items:[{desc:'Quartz kitchen countertops, 64 sq ft, waterfall edge',qty:64,rate:78},{desc:'Template, fabrication and installation',qty:1,rate:650}],tax_pct:8.1,deposit:2500,status:'Sent',issued:daysAgo(3),due:daysAhead(11),paid_at:null});
+
+const CAMPAIGNS=[
+ {id:'c1',channel:'Google Ads',name:'quartz countertops phoenix',status:'Active',spend:2400,impressions:48200,clicks:1180,leads:18,booked:9,jobs:5,revenue:26800},
+ {id:'c2',channel:'Google Ads',name:'outdoor kitchen countertops',status:'Active',spend:850,impressions:12400,clicks:340,leads:5,booked:2,jobs:2,revenue:6900},
+ {id:'c3',channel:'Local Services Ads',name:'LSA · countertop installation',status:'Active',spend:1200,impressions:0,clicks:0,leads:14,booked:8,jobs:4,revenue:21400},
+ {id:'c4',channel:'Meta',name:'kitchen remodel retargeting',status:'Active',spend:900,impressions:39600,clicks:620,leads:6,booked:2,jobs:1,revenue:4800},
+ {id:'c5',channel:'Nextdoor',name:'West valley neighborhood ads',status:'Paused',spend:300,impressions:8600,clicks:150,leads:4,booked:1,jobs:0,revenue:0},
+ {id:'c6',channel:'Referral and builder',name:'Builder and realtor partners',status:'Active',spend:0,impressions:0,clicks:0,leads:3,booked:3,jobs:3,revenue:19700}
+];
+const SEQUENCES=[
+ {id:'s1',name:'New lead, first 10 days',trigger:'Lead created, no measure booked',status:'Active',
+  steps:[{d:0,ch:'SMS',text:'Hi {first}, Elias at EK Designs. Got your countertop request. Want me to send a price range today, or book a free measure?'},
+         {d:1,ch:'Email',text:'{first}, here are three slabs in your budget with photos attached.'},
+         {d:3,ch:'SMS',text:'Still shopping {first}? Free in-home measure takes about 30 minutes.'},
+         {d:7,ch:'Email',text:'Last check in. We hold quotes for 30 days, so no rush.'},
+         {d:10,ch:'SMS',text:'Closing your file for now. Text me anytime and I will pick it right back up.'}],
+  sent:186,replies:41,booked:19},
+ {id:'s2',name:'Quoted, not approved',trigger:'Quote sent, no answer in 3 days',status:'Active',
+  steps:[{d:0,ch:'SMS',text:'{first}, checking in on the quote for your {project}. Any questions on the slab choice?'},
+         {d:2,ch:'SMS',text:'We can hold your template date if you want to move forward this week.'},
+         {d:5,ch:'Email',text:'Comparing fabricators? Here is what our price includes, line by line.'},
+         {d:9,ch:'SMS',text:'{first}, still want the {stone}? I can lock the slab for you.'}],
+  sent:94,replies:27,booked:14},
+ {id:'s3',name:'Installed, review and referral',trigger:'Job marked installed',status:'Active',
+  steps:[{d:1,ch:'SMS',text:'{first}, hope the kitchen feels right. Send me a photo if you get a chance.'},
+         {d:3,ch:'SMS',text:'If you are happy with the work, a Google review helps us more than you know. Link below.'},
+         {d:14,ch:'Email',text:'Six months in, how is the stone holding up? We do free reseal checks.'}],
+  sent:112,replies:38,booked:0}
+];
+const ZIPS=[
+ {zip:'85234',city:'Gilbert',leads:4,jobs:3,revenue:15600,spend:520},
+ {zip:'85251',city:'Scottsdale',leads:2,jobs:2,revenue:12900,spend:410},
+ {zip:'85339',city:'Laveen',leads:2,jobs:1,revenue:5380,spend:180},
+ {zip:'85226',city:'Chandler',leads:2,jobs:1,revenue:5540,spend:300},
+ {zip:'85032',city:'Phoenix',leads:2,jobs:1,revenue:4210,spend:260},
+ {zip:'85323',city:'Avondale',leads:2,jobs:0,revenue:0,spend:240},
+ {zip:'85254',city:'Scottsdale',leads:1,jobs:1,revenue:6420,spend:190},
+ {zip:'85142',city:'Queen Creek',leads:1,jobs:1,revenue:9660,spend:170},
+ {zip:'85308',city:'Glendale',leads:2,jobs:1,revenue:4290,spend:210},
+ {zip:'85035',city:'Phoenix',leads:2,jobs:1,revenue:3040,spend:230}
+];
+const KEYWORDS=[
+ {term:'quartz countertops phoenix',pos:4,prev:7,vol:2400,clicks:186,impr:4100,page:'Home'},
+ {term:'countertop fabrication phoenix',pos:3,prev:5,vol:880,clicks:94,impr:1600,page:'Home'},
+ {term:'marble countertops scottsdale',pos:6,prev:9,vol:720,clicks:61,impr:1900,page:'Services'},
+ {term:'outdoor kitchen countertops arizona',pos:8,prev:12,vol:390,clicks:38,impr:1100,page:'Services'},
+ {term:'countertop installation laveen az',pos:1,prev:2,vol:210,clicks:47,impr:420,page:'Home'},
+ {term:'quartzite countertops phoenix',pos:5,prev:8,vol:640,clicks:44,impr:1500,page:'Services'},
+ {term:'waterfall edge countertop cost',pos:11,prev:16,vol:520,clicks:22,impr:1800,page:'Process'},
+ {term:'granite countertops near me',pos:9,prev:11,vol:1900,clicks:58,impr:3900,page:'Home'},
+ {term:'bathroom vanity countertop phoenix',pos:7,prev:10,vol:480,clicks:31,impr:1200,page:'Services'},
+ {term:'countertop repair or replacement',pos:14,prev:14,vol:260,clicks:9,impr:900,page:'Process'},
+ {term:'ek designs stone fabrication',pos:1,prev:1,vol:70,clicks:41,impr:80,page:'Home'},
+ {term:'best countertop fabricator gilbert',pos:6,prev:13,vol:310,clicks:26,impr:980,page:'Gallery'}
+];
+const CREWS=[
+ {name:'Marco Reyes',role:'Template and measure',jobs:8,revenue:41200,util:82},
+ {name:'Luis Ortega',role:'Fabrication lead',jobs:6,revenue:33800,util:91},
+ {name:'Danny Soto',role:'Install lead',jobs:7,revenue:37400,util:76},
+ {name:'Rosa Medina',role:'Office manager',jobs:0,revenue:0,util:68}
+];
+let BOOKINGS=[];
+['Measure','Install','Measure','Install','Showroom','Measure','Install'].forEach((t,i)=>{
+  const j=JOBS[i+1]||JOBS[0];
+  BOOKINGS.push({id:'B-'+(400+i),type:t,date:daysAhead(i<3?i:(i-3)),time:['8:00 AM','10:30 AM','1:00 PM','3:00 PM'][i%4],
+    client:j.client,jobId:j.id,zip:j.zip,crew:t==='Install'?'Danny':(t==='Showroom'?'Rosa':'Marco'),status:'Confirmed'});
+});
+BOOKINGS.push({id:'B-410',type:'Measure',date:daysAhead(0),time:'3:00 PM',client:'Chris Vaughn',jobId:null,zip:'85045',crew:'Marco',status:'Confirmed'});
+let MESSAGES=[
+ {id:'m1',with:'Melissa Tran',channel:'SMS',unread:1,msgs:[
+   {from:'them',text:'Got the quote, thank you. Is the waterfall edge included in that number?',at:'9:12 AM'},
+   {from:'me',text:'It is, both sides. The only add would be if the island grows past 9 feet.',at:'9:20 AM'},
+   {from:'them',text:'Perfect. Talking to my husband tonight and I will text you tomorrow.',at:'9:24 AM'}]},
+ {id:'m2',with:'Nicole Barnes',channel:'SMS',unread:2,msgs:[
+   {from:'them',text:'Can I come see slabs Saturday morning?',at:'Yesterday 4:41 PM'},
+   {from:'them',text:'Also do you have anything in a warm white?',at:'Yesterday 4:42 PM'}]},
+ {id:'m3',with:'Paula Sanders',channel:'Email',unread:0,msgs:[
+   {from:'me',text:'Paula, sending the revised quote with the 2cm option so you can compare apples to apples.',at:'Mon 11:02 AM'},
+   {from:'them',text:'Thanks, comparing with one other fabricator this week.',at:'Mon 2:18 PM'}]},
+ {id:'m4',with:'Owen Blake',channel:'SMS',unread:1,msgs:[
+   {from:'them',text:'Builder wants to confirm the template date for Thursday.',at:'7:58 AM'}]}
+];
+let ACTIVITY=[
+ {at:'8:02 AM',text:'Funnel captured Chris Vaughn, kitchen quartz, Phoenix 85045'},
+ {at:'8:40 AM',text:'EK Agent drafted a follow-up text for 6 leads with no reply in 3 days'},
+ {at:'9:12 AM',text:'Melissa Tran replied on SMS about the waterfall edge'},
+ {at:'9:31 AM',text:'Invoice EK-20264 marked paid, $5,380'}
+];
+let PENDING=[
+ {id:'p1',type:'SMS batch',title:'Follow up with 6 leads who have not replied in 3 days',
+  body:'Hi {first}, Elias at EK Designs. Still want a price on your countertops? I can send a range today or book a free measure this week.',
+  detail:'Goes to 6 leads in Contacted and New: Priya Raman, Marcus Reed, Tasha Moore, Ed Nunez, Hector Salas, Chris Vaughn.',
+  cta:'Approve and send 6 texts'},
+ {id:'p2',type:'Invoice',title:'Invoice the Whitfield kitchen once install is signed off',
+  body:'EK-20272 · Greg Whitfield · Quartzite kitchen, 84 sq ft, mitered edge · $7,628.80 due in 14 days',
+  detail:'Draft sits until the crew marks the install complete, then it sends automatically with the payment link.',
+  cta:'Approve draft'}
+];
+const SEED={LEADS,JOBS,INVOICES,CAMPAIGNS,SEQUENCES,ZIPS,KEYWORDS,CREWS,BOOKINGS,MESSAGES,ACTIVITY,PENDING};
+/* persistence */
+const STORE='ek_admin_v1';
+function save(){try{localStorage.setItem(STORE,JSON.stringify({LEADS,JOBS,INVOICES,CAMPAIGNS,SEQUENCES,ZIPS,KEYWORDS,CREWS,BOOKINGS,MESSAGES,ACTIVITY,PENDING}))}catch(e){}}
+function load(){
+  try{const raw=JSON.parse(localStorage.getItem(STORE)||'null');if(!raw||!raw.LEADS)return false;
+    LEADS=raw.LEADS;JOBS=raw.JOBS;INVOICES=raw.INVOICES;CAMPAIGNS=raw.CAMPAIGNS;SEQUENCES=raw.SEQUENCES;
+    ZIPS=raw.ZIPS;KEYWORDS=raw.KEYWORDS;CREWS=raw.CREWS;BOOKINGS=raw.BOOKINGS;MESSAGES=raw.MESSAGES;
+    ACTIVITY=raw.ACTIVITY||ACTIVITY;PENDING=raw.PENDING||PENDING;return true}catch(e){return false}
+}
+function log(text){ACTIVITY.unshift({at:new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),text});ACTIVITY=ACTIVITY.slice(0,40);save()}
+function toast(msg){const h=document.getElementById('toastHost');const d=document.createElement('div');
+  d.style.cssText='background:#241F18;color:#F7F1E6;padding:10px 14px;border-radius:10px;font-size:12.5px;font-weight:600;box-shadow:0 12px 30px rgba(36,31,24,.28);max-width:330px';
+  d.textContent=msg;h.appendChild(d);setTimeout(()=>d.remove(),3400)}
+/* money model, all computed from the same records so no two screens disagree */
+function invTotals(inv){const sub=inv.items.reduce((a,i)=>a+i.qty*i.rate,0);const tax=sub*inv.tax_pct/100;return {sub,tax,total:sub+tax}}
+function mtd(){const m=TODAY.slice(0,7);
+  const paid=INVOICES.filter(i=>i.paid_at&&i.paid_at.slice(0,7)===m);
+  const revenue=paid.reduce((a,i)=>a+invTotals(i).total,0);
+  const spend=CAMPAIGNS.reduce((a,c)=>a+c.spend,0);
+  const leads=LEADS.filter(l=>l.created.slice(0,7)===m);
+  const booked=LEADS.filter(l=>['Measure booked','Measured','Quoted','Won'].includes(l.stage));
+  const won=LEADS.filter(l=>l.stage==='Won');
+  const openPipeline=JOBS.filter(j=>!['Installed','Invoiced','Paid'].includes(j.stage)).reduce((a,j)=>a+j.value,0);
+  const invoiced=INVOICES.filter(i=>i.status!=='Paid').reduce((a,i)=>a+invTotals(i).total,0);
+  return {revenue,spend,leads:leads.length,booked:booked.length,won:won.length,
+    cpl:leads.length?spend/leads.length:0,
+    cpa:won.length?spend/won.length:0,
+    roas:spend?revenue/spend:0,
+    openPipeline,invoiced,
+    collected:paid.reduce((a,i)=>a+invTotals(i).total,0)};
+}
+/* ============ views part 1: today, leads, jobs, quotes, schedule ============ */
+const $=s=>document.querySelector(s);
+const kpiCard=(lab,val,dt,extra)=>`<div class="card kpi"><div class="lab">${lab}</div><div class="val">${val}</div><div class="dt">${dt||''}</div>${extra||''}</div>`;
+const panel=(title,body,right,cls)=>`<div class="panel ${cls||''}"><div class="hd"><h2>${title}</h2><div class="sp"></div>${right||''}</div><div class="bd ${cls==='tight'?'tight':''}">${body}</div></div>`;
+const stagePill=s=>{const map={'Won':'g','Lost':'r','New':'b','Contacted':'a','Measure booked':'gold','Measured':'gold','Quoted':'a'};
+  return `<span class="pill ${map[s]||''}">${s}</span>`};
+const jobPill=s=>{const map={'Installed':'g','Paid':'g','Invoiced':'b','Fabrication':'a','Template':'a','Install scheduled':'gold','Approved':'gold','Quote sent':'b','Measured':'',"Measure booked":''};
+  return `<span class="pill ${map[s]||''}">${s}</span>`};
+
+/* ---------- TODAY ---------- */
+function renderToday(){
+  const m=mtd();
+  const todayBook=BOOKINGS.filter(b=>b.date===TODAY);
+  const dueLeads=LEADS.filter(l=>l.xdate&&l.xdate<=TODAY&&l.stage!=='Lost'&&l.stage!=='Won');
+  const overdue=INVOICES.filter(i=>i.status!=='Paid'&&i.due<TODAY);
+  const inShop=JOBS.filter(j=>['Template','Fabrication','Approved'].includes(j.stage));
+  const installs=JOBS.filter(j=>j.stage==='Install scheduled');
+  const byStage={};STAGE_FLOW.forEach(s=>byStage[s]=JOBS.filter(j=>j.stage===s));
+  const maxStage=Math.max(1,...Object.values(byStage).map(a=>a.length));
+
+  const kpis=`<div class="cards g6">
+    ${kpiCard('Collected this month',money(m.revenue),`${INVOICES.filter(i=>i.paid_at&&i.paid_at.slice(0,7)===TODAY.slice(0,7)).length} invoices paid`)}
+    ${kpiCard('Ad spend',money(m.spend),`${m.leads} leads · ${money(m.cpl)} each`)}
+    ${kpiCard('Leads this month',m.leads,`${m.booked} booked a measure`)}
+    ${kpiCard('Cost per job won',money(m.cpa),`${m.won} won from ${m.booked} measures`)}
+    ${kpiCard('Open pipeline',money(m.openPipeline),`${JOBS.filter(j=>!['Installed','Invoiced','Paid'].includes(j.stage)).length} jobs in progress`)}
+    ${kpiCard('Return on ad spend',m.roas.toFixed(1)+'x',`${money(m.revenue)} on ${money(m.spend)}`)}
+  </div>`;
+
+  const sched=panel("Today's schedule",todayBook.length?`<table><tbody>${todayBook.map(b=>`<tr>
+      <td style="width:64px"><b>${b.time}</b></td>
+      <td><b>${esc(b.client)}</b><div class="tiny muted">${b.type} · ${b.zip} · ${b.crew}</div></td>
+      <td class="num"><span class="pill gold">${b.type}</span></td></tr>`).join('')}</tbody></table>
+      <div class="note" style="padding:10px 13px;border-top:1px solid var(--line2)">${BOOKINGS.filter(b=>b.date>TODAY&&b.date<=daysAhead(7)).length} more booked in the next 7 days. <a href="#" onclick="go('booking');return false" style="color:var(--gold3);font-weight:700">Open schedule</a></div>`
+    :'<div class="empty">Nothing on the calendar today.</div>',`<a class="btn sm" href="#" onclick="newBookingModal();return false">+ Book</a>`,'tight');
+
+  const needs=panel('Needs you today',`
+    <div style="padding:12px 14px;border-bottom:1px solid var(--line2)">
+      <div class="row"><span class="pill a">${dueLeads.length} follow-ups due</span><div class="sp"></div>
+      <button class="btn sm" onclick="agentFollowUps()">Draft them</button></div>
+      <div class="tiny muted" style="margin-top:6px">${dueLeads.slice(0,3).map(l=>esc(l.name)).join(', ')}${dueLeads.length>3?' and '+(dueLeads.length-3)+' more':''}</div>
+    </div>
+    <div style="padding:12px 14px;border-bottom:1px solid var(--line2)">
+      <div class="row"><span class="pill r">${overdue.length} invoices past due</span><div class="sp"></div>
+      <button class="btn sm" onclick="agentDunning()">Draft reminders</button></div>
+      <div class="tiny muted" style="margin-top:6px">${overdue.map(i=>esc(i.client)).join(', ')||'None'}</div>
+    </div>
+    <div style="padding:12px 14px">
+      <div class="row"><span class="pill gold">${inShop.length} in the shop</span><div class="sp"></div>
+      <button class="btn sm" onclick="go('jobs')">Open jobs</button></div>
+      <div class="tiny muted" style="margin-top:6px">${installs.length} installs scheduled · next ${installs[0]?fmtDate(installs[0].install):'none'}</div>
+    </div>`);
+
+  const pipe=panel('Pipeline by stage',`<div style="padding:14px">${STAGE_FLOW.map(s=>{
+      const n=byStage[s].length;
+      return `<div class="row" style="margin-bottom:9px"><div style="width:132px;font-size:11.5px;font-weight:700;color:var(--ink2)">${s}</div>
+        <div class="bar" style="flex:1"><i style="width:${Math.round(n/maxStage*100)}%"></i></div>
+        <div style="width:26px;text-align:right;font-size:11.5px;font-weight:800">${n}</div>
+        <div style="width:74px;text-align:right;font-size:11px;color:var(--muted)">${money(byStage[s].reduce((a,j)=>a+j.value,0))}</div></div>`}).join('')}</div>`);
+
+  const topCamps=CAMPAIGNS.slice().sort((a,b)=>b.spend-a.spend).slice(0,4);
+  const camp=panel('Where the money is going',`<table><thead><tr><th>Campaign</th><th class="num">Spend</th><th class="num">Leads</th><th class="num">CPL</th><th class="num">Return</th></tr></thead><tbody>
+    ${topCamps.map(c=>`<tr><td><b>${esc(c.name)}</b><div class="tiny muted">${c.channel}</div></td>
+      <td class="num">${money(c.spend)}</td><td class="num">${c.leads}</td>
+      <td class="num">${c.leads?money(c.spend/c.leads):'—'}</td>
+      <td class="num ${c.revenue>c.spend*3?'up':'down'}">${c.spend?(c.revenue/c.spend).toFixed(1)+'x':'—'}</td></tr>`).join('')}
+    </tbody></table>`,`<a class="btn sm" href="#" onclick="go('campaigns');return false">Open campaigns</a>`,'tight');
+
+  const act=panel('Activity',`<div style="padding:12px 14px">${ACTIVITY.slice(0,6).map(a=>`<div class="row" style="margin-bottom:7px;align-items:flex-start">
+    <span class="tiny muted mono" style="width:64px;flex:none">${a.at}</span><span class="tiny" style="color:var(--ink2)">${esc(a.text)}</span></div>`).join('')}</div>`);
+
+  return kpis+`<div class="cards g2" style="margin-top:14px;align-items:start">
+    <div>${sched}${needs}</div><div>${pipe}${camp}</div></div>${act}`;
+}
+
+/* ---------- LEADS ---------- */
+let leadFilter='All';
+function renderLeads(){
+  const f=leadFilter;
+  const rows=LEADS.filter(l=>f==='All'?true:f==='Due today'?(l.xdate&&l.xdate<=TODAY&&l.stage!=='Lost'&&l.stage!=='Won'):l.stage===f);
+  const m=mtd();
+  const kpis=`<div class="cards g5">
+    ${kpiCard('Open leads',LEADS.filter(l=>!['Won','Lost'].includes(l.stage)).length,`${LEADS.filter(l=>l.stage==='New').length} never contacted`)}
+    ${kpiCard('Measures booked',LEADS.filter(l=>['Measure booked','Measured','Quoted'].includes(l.stage)).length,`${LEADS.filter(l=>l.stage==='Measured').length} measured, awaiting quote`)}
+    ${kpiCard('Won this month',LEADS.filter(l=>l.stage==='Won').length,`${money(LEADS.filter(l=>l.stage==='Won').reduce((a,l)=>a+l.estimate[1],0))} estimated`)}
+    ${kpiCard('Lost',LEADS.filter(l=>l.stage==='Lost').length,`${(LEADS.filter(l=>l.stage==='Lost').length/LEADS.length*100).toFixed(0)}% of all leads`)}
+    ${kpiCard('Cost per lead',money(m.cpl),`${m.leads} leads on ${money(m.spend)}`)}
+  </div>`;
+  const chips=['All','Due today','New','Contacted','Measure booked','Measured','Quoted','Won','Lost']
+    .map(c=>`<button class="${f===c?'on':''}" onclick="leadFilter='${c}';renderLeads()">${c}${c==='Due today'?' ('+LEADS.filter(l=>l.xdate&&l.xdate<=TODAY&&!['Lost','Won'].includes(l.stage)).length+')':''}</button>`).join('');
+  const body=`<div class="tbl-scroll"><table><thead><tr><th>Lead</th><th>Project</th><th>Source</th><th>Stage</th><th>Next touch</th><th class="num">Range</th><th></th></tr></thead><tbody>
+    ${rows.map(l=>`<tr>
+      <td><div class="row"><div class="avatar">${ini(l.name)}</div><div><b>${esc(l.name)}</b><div class="tiny muted">${l.zip} · ${esc(l.city)} · ${esc(l.phone)}</div></div></div></td>
+      <td><b>${esc(l.project)}</b><div class="tiny muted">${esc(l.stone)} · ${l.sqft} sq ft · ${esc(l.edge)}</div></td>
+      <td><span class="tiny">${esc(l.source)}</span>${l.campaign?`<div class="tiny muted">${esc(l.campaign)}</div>`:''}</td>
+      <td>${stagePill(l.stage)}</td>
+      <td><span class="tiny ${l.xdate&&l.xdate<=TODAY?'down':''}">${l.xdate?fmtDate(l.xdate):'—'}</span><div class="tiny muted">${l.xdate?rel(l.xdate):'not set'}</div></td>
+      <td class="num">${money(l.estimate[0])} to ${money(l.estimate[1])}</td>
+      <td class="num"><button class="btn sm" onclick="leadDrawer('${l.id}')">Open</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No leads in this filter.</td></tr>'}
+  </tbody></table></div>`;
+  return kpis+`<div class="panel" style="margin-top:14px"><div class="hd"><h2>${rows.length} leads</h2><div class="sp"></div>
+    <div class="selrow">${chips}</div><button class="btn sm gold" onclick="newLeadModal()">+ New lead</button></div>
+    <div class="bd tight">${body}</div></div>`;
+}
+function leadDrawer(id){
+  const l=LEADS.find(x=>x.id===id);if(!l)return;
+  const body=`
+    <div class="row" style="gap:12px;margin-bottom:12px"><div class="avatar" style="width:42px;height:42px;font-size:14px">${ini(l.name)}</div>
+      <div><div style="font-family:'Playfair Display',serif;font-size:19px">${esc(l.name)}</div>
+      <div class="tiny muted">${esc(l.phone)} · ${esc(l.email)} · ${l.zip} ${esc(l.city)}</div></div>
+      <div class="sp"></div>${stagePill(l.stage)}</div>
+    <div class="cards g2" style="gap:10px;margin-bottom:12px">
+      <div class="card" style="padding:11px"><div class="lab tiny muted" style="font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:9.5px">What they told the funnel</div>
+        <div class="tiny" style="margin-top:6px;line-height:1.7">
+        Project: <b>${esc(l.project)}</b><br>Stone: <b>${esc(l.stone)}</b><br>Size: <b>${l.sqft} sq ft</b><br>
+        Edge: <b>${esc(l.edge)}</b><br>Range shown: <b>${money(l.estimate[0])} to ${money(l.estimate[1])}</b></div></div>
+      <div class="card" style="padding:11px"><div class="lab tiny muted" style="font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:9.5px">Where they came from</div>
+        <div class="tiny" style="margin-top:6px;line-height:1.7">
+        Source: <b>${esc(l.source)}</b><br>Campaign: <b>${esc(l.campaign||'organic')}</b><br>
+        Captured: <b>${fmtLong(l.created)}</b><br>Next touch: <b>${l.xdate?fmtLong(l.xdate):'not set'}</b></div></div>
+    </div>
+    <div class="card" style="padding:11px;margin-bottom:12px"><div class="tiny muted" style="font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:9.5px;margin-bottom:5px">Notes</div>
+      ${l.notes.map(n=>`<div class="tiny" style="margin-bottom:4px">· ${esc(n)}</div>`).join('')}</div>
+    <div class="grid-in">
+      <div><label>Set the next touch</label><div class="selrow">
+        ${[['Tomorrow',1],['3 days',3],['1 week',7],['2 weeks',14],['30 days',30]].map(([t,n])=>`<button onclick="setX('${l.id}',${n})">${t}</button>`).join('')}
+      </div></div>
+      <div><label>Move stage</label><div class="selrow">${STAGE_ORDER.filter(s=>s!==l.stage).map(s=>`<button onclick="setStage('${l.id}','${s}')">${s}</button>`).join('')}</div></div>
+      <div><label>Quick note</label><div class="row"><input id="lnote" placeholder="What was said"><button class="btn sm" onclick="addNote('${l.id}')">Add</button></div></div>
+      <div class="row"><button class="btn sm" onclick="textLead('${l.id}')">Text them</button>
+        <button class="btn sm" onclick="callLead('${l.id}')">Call them</button>
+        <button class="btn sm gold" onclick="convertLead('${l.id}')">Turn into a job</button></div>
+    </div>`;
+  modal('Lead · '+l.name,body);
+}
+function setX(id,n){const l=LEADS.find(x=>x.id===id);l.xdate=daysAhead(n);save();log('Next touch for '+l.name+' set to '+fmtLong(l.xdate));toast('Next touch '+fmtLong(l.xdate));leadDrawer(id);}
+function setStage(id,s){const l=LEADS.find(x=>x.id===id);l.stage=s;if(s==='Won')l.xdate=null;save();log(l.name+' moved to '+s);toast(l.name+' → '+s);closeModal();render();}
+function addNote(id){const el=$('#lnote');if(!el||!el.value.trim())return;const l=LEADS.find(x=>x.id===id);l.notes.push(el.value.trim());save();leadDrawer(id);}
+function textLead(id){const l=LEADS.find(x=>x.id===id);const body=`<div class="note" style="margin-bottom:10px">To ${esc(l.name)} at ${esc(l.phone)}</div>
+  <textarea id="smstxt" rows="5">Hi ${l.name.split(' ')[0]}, Elias at EK Designs. Following up on your ${l.project.toLowerCase()} quote. Do you want me to hold a template date this week?</textarea>
+  <div class="row" style="margin-top:10px"><button class="btn sm gold" onclick="sendText('${id}')">Send text</button><button class="btn sm" onclick="closeModal()">Cancel</button></div>`;
+  modal('Text '+l.name,body);}
+function sendText(id){const l=LEADS.find(x=>x.id===id);const t=$('#smstxt').value;
+  MESSAGES.unshift({id:uid('m'),with:l.name,channel:'SMS',unread:0,msgs:[{from:'me',text:t,at:'just now'}]});
+  l.touches.push({type:'SMS',at:TODAY});if(l.stage==='New')l.stage='Contacted';
+  save();log('Text sent to '+l.name);toast('Text sent to '+l.name);closeModal();render();}
+function callLead(id){const l=LEADS.find(x=>x.id===id);l.touches.push({type:'Call',at:TODAY});if(l.stage==='New')l.stage='Contacted';
+  save();log('Call logged to '+l.name);toast('Call logged, '+esc(l.name));leadDrawer(id);}
+function convertLead(id){const l=LEADS.find(x=>x.id===id);
+  const j={id:uid('J-'),client:l.name,zip:l.zip,city:l.city,project:l.project,stone:l.stone,sqft:l.sqft,edge:l.edge,
+    value:Math.round(l.sqft*RATE[l.stone]/10)*10,stage:'Measure booked',phone:l.phone,address:'',measure:daysAhead(3),
+    install:null,created:TODAY,crew:'Marco',leadId:l.id};
+  JOBS.unshift(j);l.stage='Measure booked';l.xdate=daysAhead(3);
+  BOOKINGS.push({id:uid('B-'),type:'Measure',date:daysAhead(3),time:'10:30 AM',client:l.name,jobId:j.id,zip:l.zip,crew:'Marco',status:'Confirmed'});
+  save();log(l.name+' turned into job '+j.id+' with a measure booked');toast('Job '+j.id+' created, measure booked');closeModal();go('jobs');}
+function newLeadModal(){
+  const body=`<div class="grid-in">
+    <div class="cards g2" style="gap:10px"><div><label>Name</label><input id="nl_name" placeholder="Full name"></div>
+      <div><label>Phone</label><input id="nl_phone" placeholder="(480) 000-0000"></div></div>
+    <div class="cards g2" style="gap:10px"><div><label>ZIP</label><input id="nl_zip" placeholder="85339"></div>
+      <div><label>Source</label><select id="nl_src"><option>Phone call</option><option>Google Ads</option><option>LSA</option><option>Referral</option><option>Walk-in</option><option>Website</option></select></div></div>
+    <div class="cards g2" style="gap:10px"><div><label>Project</label><select id="nl_proj"><option>Kitchen</option><option>Bathroom</option><option>Outdoor kitchen</option><option>Fireplace</option><option>Commercial</option></select></div>
+      <div><label>Stone</label><select id="nl_stone"><option>Quartz</option><option>Granite</option><option>Marble</option><option>Quartzite</option><option>Porcelain</option></select></div></div>
+    <div class="cards g2" style="gap:10px"><div><label>Approx sq ft</label><input id="nl_sqft" type="number" placeholder="60"></div>
+      <div><label>Edge</label><select id="nl_edge"><option>Eased</option><option>Waterfall</option><option>Mitered</option><option>Bullnose</option></select></div></div>
+    <div class="row"><button class="btn gold" onclick="saveLead()">Save lead</button><button class="btn" onclick="closeModal()">Cancel</button></div></div>`;
+  modal('New lead',body);
+}
+function saveLead(){
+  const name=$('#nl_name').value.trim();if(!name){toast('A name is required');return}
+  const sqft=Number($('#nl_sqft').value)||60, stone=$('#nl_stone').value;
+  const l={id:uid('L-'),name,phone:$('#nl_phone').value||'(602) 555-0100',email:'',zip:$('#nl_zip').value||'85339',city:'',
+    source:$('#nl_src').value,campaign:'',project:$('#nl_proj').value,stone,sqft,edge:$('#nl_edge').value,stage:'New',
+    created:TODAY,xdate:TODAY,estimate:[Math.round(sqft*RATE[stone]*0.9/100)*100,Math.round(sqft*RATE[stone]*1.15/100)*100],
+    notes:['Added by the office'],touches:[]};
+  LEADS.unshift(l);save();log('Lead added by hand: '+name);toast('Lead saved');closeModal();render();
+}
+
+/* ---------- JOBS ---------- */
+let jobFilter='All';
+function renderJobs(){
+  const rows=JOBS.filter(j=>jobFilter==='All'?true:j.stage===jobFilter);
+  const value=JOBS.reduce((a,j)=>a+j.value,0);
+  const kpis=`<div class="cards g5">
+    ${kpiCard('Jobs in progress',JOBS.filter(j=>!['Installed','Invoiced','Paid'].includes(j.stage)).length,`${money(JOBS.filter(j=>!['Installed','Invoiced','Paid'].includes(j.stage)).reduce((a,j)=>a+j.value,0))} under contract`)}
+    ${kpiCard('In the shop',JOBS.filter(j=>['Template','Fabrication','Approved'].includes(j.stage)).length,'template, cut and polish')}
+    ${kpiCard('Installs scheduled',JOBS.filter(j=>j.stage==='Install scheduled').length,`next ${(()=>{const n=JOBS.filter(j=>j.install).sort((a,b)=>a.install<b.install?-1:1)[0];return n?fmtDate(n.install):'none'})()}`)}
+    ${kpiCard('Installed this month',JOBS.filter(j=>j.stage==='Installed'||j.stage==='Paid').length,'walkthrough signed off')}
+    ${kpiCard('Average job',money(value/JOBS.length),`${JOBS.length} jobs on the board`)}
+  </div>`;
+  const chips=['All',...STAGE_FLOW].map(s=>`<button class="${jobFilter===s?'on':''}" onclick="jobFilter='${s}';renderJobs()">${s}</button>`).join('');
+  const body=`<div class="tbl-scroll"><table><thead><tr><th>Job</th><th>Client</th><th>Scope</th><th>Stage</th><th>Install</th><th>Crew</th><th class="num">Value</th><th></th></tr></thead><tbody>
+    ${rows.map(j=>{const pct=Math.round((stageIdx(j.stage)+1)/STAGE_FLOW.length*100);
+      return `<tr><td><b>${j.id}</b><div class="tiny muted">${esc(j.city)} ${j.zip}</div></td>
+      <td><b>${esc(j.client)}</b><div class="tiny muted">${esc(j.phone)}</div></td>
+      <td>${esc(j.project)} · ${esc(j.stone)}<div class="tiny muted">${j.sqft} sq ft · ${esc(j.edge)} edge</div></td>
+      <td>${jobPill(j.stage)}<div class="bar" style="margin-top:5px;width:88px"><i style="width:${pct}%"></i></div></td>
+      <td class="tiny">${j.install?fmtDate(j.install):'—'}<div class="tiny muted">${j.install?rel(j.install):'not set'}</div></td>
+      <td class="tiny">${esc(j.crew||'—')}</td>
+      <td class="num"><b>${money(j.value)}</b></td>
+      <td class="num"><button class="btn sm" onclick="jobDrawer('${j.id}')">Open</button></td></tr>`}).join('')||'<tr><td colspan="8" class="empty">Nothing at this stage.</td></tr>'}
+  </tbody></table></div>`;
+  return kpis+`<div class="panel" style="margin-top:14px"><div class="hd"><h2>${rows.length} jobs</h2><div class="sp"></div><div class="selrow">${chips}</div></div><div class="bd tight">${body}</div></div>`;
+}
+function jobDrawer(id){
+  const j=JOBS.find(x=>x.id===id);if(!j)return;
+  const inv=INVOICES.find(i=>i.jobId===j.id);
+  const body=`
+    <div class="row" style="margin-bottom:12px"><div><div style="font-family:'Playfair Display',serif;font-size:19px">${esc(j.client)}</div>
+      <div class="tiny muted">${j.id} · ${esc(j.address||'address pending')}, ${esc(j.city)} ${j.zip}</div></div><div class="sp"></div>${jobPill(j.stage)}</div>
+    <div class="cards g3" style="gap:10px;margin-bottom:12px">
+      <div class="card" style="padding:11px"><div class="tiny muted">Contract value</div><div style="font-family:'Playfair Display',serif;font-size:20px">${money(j.value)}</div></div>
+      <div class="card" style="padding:11px"><div class="tiny muted">Measure</div><div style="font-size:14px;font-weight:700;margin-top:3px">${fmtDate(j.measure)}</div></div>
+      <div class="card" style="padding:11px"><div class="tiny muted">Install</div><div style="font-size:14px;font-weight:700;margin-top:3px">${j.install?fmtDate(j.install):'not set'}</div></div>
+    </div>
+    <div class="card" style="padding:11px;margin-bottom:12px"><div class="tiny muted" style="margin-bottom:4px">Scope</div>
+      <div class="tiny" style="line-height:1.7">${esc(j.project)} · ${esc(j.stone)} · ${j.sqft} sq ft · ${esc(j.edge)} edge<br>Crew: <b>${esc(j.crew||'unassigned')}</b> · Phone: ${esc(j.phone)}</div></div>
+    ${inv?`<div class="card" style="padding:11px;margin-bottom:12px"><div class="row"><div><div class="tiny muted">Invoice ${inv.no}</div>
+      <div style="font-weight:800">${money(invTotals(inv).total)} <span class="pill ${inv.status==='Paid'?'g':'a'}">${inv.status}</span></div></div>
+      <div class="sp"></div><button class="btn sm" onclick="closeModal();go('quotes')">Open invoice</button></div></div>`:''}
+    <label>Move this job</label><div class="selrow" style="margin-bottom:12px">${STAGE_FLOW.filter(s=>s!==j.stage).map(s=>`<button onclick="moveJob('${j.id}','${s}')">${s}</button>`).join('')}</div>
+    <div class="row"><button class="btn sm" onclick="rescheduleInstall('${j.id}')">Reschedule install</button>
+      ${inv?'':`<button class="btn sm gold" onclick="invoiceJob('${j.id}')">Create invoice</button>`}
+      <button class="btn sm" onclick="textLead2('${j.id}')">Text the client</button></div>`;
+  modal('Job '+j.id,body);
+}
+function moveJob(id,stage){
+  const j=JOBS.find(x=>x.id===id);j.stage=stage;
+  if(stage==='Install scheduled'&&!j.install)j.install=daysAhead(7);
+  if(stage==='Paid'){const inv=INVOICES.find(i=>i.jobId===j.id);if(inv){inv.status='Paid';inv.paid_at=TODAY}}
+  if(stage==='Installed'){j.install=j.install||TODAY}
+  save();log(j.client+' job moved to '+stage);toast('Moved to '+stage);closeModal();render();
+}
+function rescheduleInstall(id){const j=JOBS.find(x=>x.id===id);
+  const body=`<label>New install date</label><input id="ri_date" type="date" value="${j.install||daysAhead(7)}">
+   <div class="row" style="margin-top:10px"><button class="btn gold sm" onclick="saveInstall('${id}')">Save</button><button class="btn sm" onclick="closeModal()">Cancel</button></div>`;
+  modal('Reschedule install',body);}
+function saveInstall(id){const j=JOBS.find(x=>x.id===id);j.install=$('#ri_date').value;j.stage='Install scheduled';
+  const b=BOOKINGS.find(b=>b.jobId===id);if(b)b.date=j.install;else BOOKINGS.push({id:uid('B-'),type:'Install',date:j.install,time:'8:00 AM',client:j.client,jobId:j.id,zip:j.zip,crew:'Danny',status:'Confirmed'});
+  save();log(j.client+' install moved to '+fmtLong(j.install));toast('Install set for '+fmtLong(j.install));closeModal();render();}
+function textLead2(id){const j=JOBS.find(x=>x.id===id);
+  const body=`<textarea id="smstxt" rows="4">Hi ${j.client.split(' ')[0]}, Elias at EK Designs with an update on your ${j.project.toLowerCase()}. Everything is on schedule. I will confirm the install window 48 hours ahead.</textarea>
+  <div class="row" style="margin-top:10px"><button class="btn sm gold" onclick="sendJobText('${id}')">Send text</button><button class="btn sm" onclick="closeModal()">Cancel</button></div>`;
+  modal('Text '+j.client,body);}
+function sendJobText(id){const j=JOBS.find(x=>x.id===id);const t=$('#smstxt').value;
+  MESSAGES.unshift({id:uid('m'),with:j.client,channel:'SMS',unread:0,msgs:[{from:'me',text:t,at:'just now'}]});
+  save();log('Job update text sent to '+j.client);toast('Text sent');closeModal();render();}
+
+/* ---------- QUOTES & INVOICES ---------- */
+function renderQuotes(){
+  const open=INVOICES.filter(i=>i.status!=='Paid');
+  const paid=INVOICES.filter(i=>i.status==='Paid');
+  const kpis=`<div class="cards g5">
+    ${kpiCard('Outstanding',money(open.reduce((a,i)=>a+invTotals(i).total,0)),`${open.length} invoices open`)}
+    ${kpiCard('Collected this month',money(mtd().revenue),`${paid.length} paid`)}
+    ${kpiCard('Past due',money(INVOICES.filter(i=>i.status!=='Paid'&&i.due<TODAY).reduce((a,i)=>a+invTotals(i).total,0)),`${INVOICES.filter(i=>i.status!=='Paid'&&i.due<TODAY).length} invoices`)}
+    ${kpiCard('Average invoice',money(INVOICES.reduce((a,i)=>a+invTotals(i).total,0)/INVOICES.length),'all invoices')}
+    ${kpiCard('Deposits held',money(JOBS.filter(j=>['Approved','Template','Fabrication','Install scheduled'].includes(j.stage)).reduce((a,j)=>a+j.value*0.5,0)),'50% on approval')}
+  </div>`;
+  const row=i=>{const t=invTotals(i);const late=i.status!=='Paid'&&i.due<TODAY;
+    return `<tr><td><b>${i.no}</b><div class="tiny muted">${esc(i.client)}</div></td>
+    <td class="tiny">${fmtDate(i.issued)}</td><td class="tiny">${fmtDate(i.due)}${late?' <span class="pill r">late</span>':''}</td>
+    <td class="num">${money(t.sub)}</td><td class="num">${money(t.tax)}</td><td class="num"><b>${money(t.total)}</b></td>
+    <td><span class="pill ${i.status==='Paid'?'g':'a'}">${i.status}</span></td>
+    <td class="num">${i.status==='Paid'?`<button class="btn sm" onclick="viewInvoice('${i.id}')">View</button>`:`<button class="btn sm gold" onclick="markPaid('${i.id}')">Mark paid</button>`}</td></tr>`};
+  const table=panel('Invoices',`<div class="tbl-scroll"><table><thead><tr><th>Invoice</th><th>Issued</th><th>Due</th><th class="num">Subtotal</th><th class="num">Tax</th><th class="num">Total</th><th>Status</th><th></th></tr></thead>
+    <tbody>${INVOICES.map(row).join('')}</tbody></table></div>`,`<button class="btn sm gold" onclick="newQuoteModal()">+ New quote</button>`,'tight');
+  return kpis+`<div style="margin-top:14px">${table}</div>`;
+}
+function markPaid(id){const i=INVOICES.find(x=>x.id===id);i.status='Paid';i.paid_at=TODAY;
+  const j=JOBS.find(j=>j.id===i.jobId);if(j)j.stage='Paid';
+  save();log('Invoice '+i.no+' marked paid, '+money(invTotals(i).total));toast('Marked paid');render();}
+function viewInvoice(id){
+  const i=INVOICES.find(x=>x.id===id),t=invTotals(i);
+  const body=`<div style="font-family:'Playfair Display',serif;font-size:20px">${BIZ.name}</div>
+   <div class="tiny muted" style="margin-bottom:12px">${BIZ.addr} · ${BIZ.phone} · ${BIZ.roc}</div>
+   <div class="row" style="margin-bottom:10px"><div><b>Invoice ${i.no}</b><div class="tiny muted">${esc(i.client)}</div></div><div class="sp"></div>
+     <div class="tiny muted">Issued ${fmtDate(i.issued)}<br>Due ${fmtDate(i.due)}</div></div>
+   <table><thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead>
+   <tbody>${i.items.map(it=>`<tr><td class="tiny">${esc(it.desc)}</td><td class="num">${it.qty}</td><td class="num">${money(it.rate)}</td><td class="num">${money(it.qty*it.rate)}</td></tr>`).join('')}
+   <tr><td colspan="3" class="num tiny muted">Subtotal</td><td class="num">${money(t.sub)}</td></tr>
+   <tr><td colspan="3" class="num tiny muted">Tax ${i.tax_pct}%</td><td class="num">${money(t.tax)}</td></tr>
+   <tr><td colspan="3" class="num"><b>Total</b></td><td class="num"><b>${money(t.total)}</b></td></tr>
+   <tr><td colspan="3" class="num tiny muted">Deposit received</td><td class="num">${money(i.deposit)}</td></tr>
+   <tr><td colspan="3" class="num"><b>Balance due</b></td><td class="num"><b>${money(t.total-i.deposit)}</b></td></tr></tbody></table>
+   <div class="note" style="margin-top:10px">Payment by check, card or ACH. Quotes hold for 30 days. Stone is natural or engineered and varies slab to slab.</div>`;
+  modal('Invoice '+i.no,body);
+}
+function newQuoteModal(){
+  const body=`<div class="cards g2" style="gap:10px"><div><label>Client</label><input id="nq_client" placeholder="Name"></div>
+    <div><label>Job (optional)</label><select id="nq_job"><option value="">No job yet</option>${JOBS.filter(j=>!INVOICES.find(i=>i.jobId===j.id)).map(j=>`<option value="${j.id}">${j.id} · ${esc(j.client)}</option>`).join('')}</select></div></div>
+   <div class="cards g3" style="gap:10px;margin-top:10px"><div><label>Stone</label><select id="nq_stone">${Object.keys(RATE).map(s=>`<option>${s}</option>`).join('')}</select></div>
+    <div><label>Sq ft</label><input id="nq_sqft" type="number" value="60"></div>
+    <div><label>Fabrication flat</label><input id="nq_flat" type="number" value="650"></div></div>
+   <div class="cards g2" style="gap:10px;margin-top:10px"><div><label>Tax %</label><input id="nq_tax" type="number" value="8.1" step="0.1"></div>
+    <div><label>Deposit %</label><input id="nq_dep" type="number" value="50"></div></div>
+   <div class="note" style="margin:8px 0">Rate per square foot comes from the stone table in Settings, so every quote prices the same way.</div>
+   <div class="row"><button class="btn gold" onclick="saveQuote()">Create quote</button><button class="btn" onclick="closeModal()">Cancel</button></div>`;
+  modal('New quote',body);
+}
+function saveQuote(){
+  const jobId=$('#nq_job').value, job=JOBS.find(j=>j.id===jobId);
+  const client=$('#nq_client').value.trim()||(job?job.client:'');
+  if(!client){toast('A client name is required');return}
+  const stone=$('#nq_stone').value,sqft=Number($('#nq_sqft').value)||60,flat=Number($('#nq_flat').value)||0;
+  const tax_pct=Number($('#nq_tax').value)||0,dep_pct=Number($('#nq_dep').value)||0;
+  const items=[{desc:stone+' countertops, '+sqft+' sq ft, fabricated and installed',qty:sqft,rate:RATE[stone]},{desc:'Template, fabrication and installation',qty:1,rate:flat}];
+  const sub=items.reduce((a,i)=>a+i.qty*i.rate,0);
+  const inv={id:uid('INV-'),no:'EK-'+(20272+INVOICES.length),jobId:jobId||null,client,items,tax_pct,deposit:Math.round(sub*dep_pct/100),
+    status:'Sent',issued:TODAY,due:daysAhead(14),paid_at:null};
+  INVOICES.unshift(inv);
+  if(job){job.stage='Quote sent';const l=LEADS.find(l=>l.name===job.client);if(l){l.stage='Quoted';l.xdate=daysAhead(3)}}
+  save();log('Quote '+inv.no+' created for '+client+', '+money(invTotals(inv).total));toast('Quote created');closeModal();render();
+}
+function invoiceJob(id){const j=JOBS.find(x=>x.id===id);
+  const items=[{desc:j.stone+' '+j.project.toLowerCase()+' countertops, '+j.sqft+' sq ft, '+j.edge.toLowerCase()+' edge',qty:j.sqft,rate:RATE[j.stone]},
+    {desc:'Template, fabrication and installation',qty:1,rate:650}];
+  const sub=items.reduce((a,i)=>a+i.qty*i.rate,0);
+  const inv={id:uid('INV-'),no:'EK-'+(20272+INVOICES.length),jobId:j.id,client:j.client,items,tax_pct:8.1,deposit:Math.round(sub*0.5),
+    status:'Sent',issued:TODAY,due:daysAhead(14),paid_at:null};
+  INVOICES.unshift(inv);j.stage='Invoiced';save();log('Invoice '+inv.no+' created for '+j.client);toast('Invoice created');closeModal();go('quotes');}
+
+/* ---------- SCHEDULE ---------- */
+function renderBooking(){
+  const start=d2(TODAY);const dow=start.getDay();const monday=new Date(start);monday.setDate(start.getDate()-((dow+6)%7));
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);return d.toISOString().slice(0,10)});
+  const kpis=`<div class="cards g4">
+    ${kpiCard('Booked this week',BOOKINGS.filter(b=>days.includes(b.date)).length,'measures, installs and showroom visits')}
+    ${kpiCard('Today',BOOKINGS.filter(b=>b.date===TODAY).length,BOOKINGS.filter(b=>b.date===TODAY).map(b=>b.time).join(' · ')||'open')}
+    ${kpiCard('Open measure slots',Math.max(0,5*3-BOOKINGS.filter(b=>days.includes(b.date)&&b.type==='Measure').length),'three a day, five days')}
+    ${kpiCard('Crews working',CREWS.filter(c=>c.role!=='Office manager').length,'Marco, Luis and Danny')}
+  </div>`;
+  const grid=`<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;padding:14px">
+    ${days.map(d=>{const items=BOOKINGS.filter(b=>b.date===d);
+      return `<div style="min-height:150px"><div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:${d===TODAY?'var(--gold3)':'var(--muted)'};margin-bottom:6px">${fmtLong(d).split(',')[0]} ${d.slice(-2)}</div>
+      ${items.map(b=>`<div style="background:${b.type==='Install'?'#FBF3E4':b.type==='Showroom'?'#EAF1F8':'#EAF6EF'};border:1px solid var(--line);border-radius:8px;padding:6px 7px;margin-bottom:6px">
+        <div style="font-size:10px;font-weight:800;color:var(--gold3)">${b.time}</div>
+        <div style="font-size:11px;font-weight:700;line-height:1.3">${esc(b.client)}</div>
+        <div class="tiny muted">${b.type} · ${esc(b.crew)}</div></div>`).join('')||'<div class="tiny muted" style="opacity:.6">open</div>'}
+      </div>`}).join('')}</div>`;
+  const list=`<div class="tbl-scroll"><table><thead><tr><th>When</th><th>Type</th><th>Client</th><th>ZIP</th><th>Crew</th><th>Status</th><th></th></tr></thead><tbody>
+    ${BOOKINGS.slice().sort((a,b)=>a.date<b.date?-1:1).map(b=>`<tr><td><b>${fmtDate(b.date)}</b><div class="tiny muted">${b.time}</div></td>
+      <td><span class="pill ${b.type==='Install'?'gold':b.type==='Showroom'?'b':'g'}">${b.type}</span></td>
+      <td><b>${esc(b.client)}</b></td><td class="tiny">${b.zip}</td><td class="tiny">${esc(b.crew)}</td>
+      <td><span class="pill g">${b.status}</span></td>
+      <td class="num"><button class="btn sm" onclick="removeBooking('${b.id}')">Cancel</button></td></tr>`).join('')}
+  </tbody></table></div>`;
+  return kpis+`<div class="panel" style="margin-top:14px"><div class="hd"><h2>This week</h2><div class="sp"></div><button class="btn sm gold" onclick="newBookingModal()">+ Book a slot</button></div><div class="bd tight">${grid}</div></div>`
+    +panel('All bookings',list,'','tight');
+}
+function removeBooking(id){const i=BOOKINGS.findIndex(b=>b.id===id);const b=BOOKINGS[i];BOOKINGS.splice(i,1);save();log('Booking cancelled: '+b.client+' '+b.type);toast('Booking cancelled');render();}
+function newBookingModal(){
+  const body=`<div class="cards g2" style="gap:10px"><div><label>Client</label><input id="nb_client" placeholder="Name"></div>
+   <div><label>Type</label><select id="nb_type"><option>Measure</option><option>Install</option><option>Showroom</option></select></div></div>
+   <div class="cards g2" style="gap:10px;margin-top:10px"><div><label>Date</label><input id="nb_date" type="date" value="${daysAhead(1)}"></div>
+   <div><label>Time</label><select id="nb_time"><option>8:00 AM</option><option>10:30 AM</option><option>1:00 PM</option><option>3:00 PM</option></select></div></div>
+   <div class="cards g2" style="gap:10px;margin-top:10px"><div><label>ZIP</label><input id="nb_zip" placeholder="85339"></div>
+   <div><label>Crew</label><select id="nb_crew"><option>Marco</option><option>Danny</option><option>Rosa</option></select></div></div>
+   <div class="row" style="margin-top:10px"><button class="btn gold" onclick="saveBooking()">Book it</button><button class="btn" onclick="closeModal()">Cancel</button></div>`;
+  modal('Book a slot',body);
+}
+function saveBooking(){
+  const client=$('#nb_client').value.trim();if(!client){toast('A client name is required');return}
+  BOOKINGS.push({id:uid('B-'),type:$('#nb_type').value,date:$('#nb_date').value,time:$('#nb_time').value,client,
+    jobId:null,zip:$('#nb_zip').value||'85339',crew:$('#nb_crew').value,status:'Confirmed'});
+  save();log($('#nb_type').value+' booked for '+client+' on '+fmtLong($('#nb_date').value));toast('Booked');closeModal();render();
+}
+/* ============ views part 2: campaigns, seo, locations, messages, team, settings ============ */
+function renderCampaigns(){
+  const spend=CAMPAIGNS.reduce((a,c)=>a+c.spend,0),leads=CAMPAIGNS.reduce((a,c)=>a+c.leads,0);
+  const booked=CAMPAIGNS.reduce((a,c)=>a+c.booked,0),jobs=CAMPAIGNS.reduce((a,c)=>a+c.jobs,0);
+  const rev=CAMPAIGNS.reduce((a,c)=>a+c.revenue,0);
+  const best=CAMPAIGNS.slice().filter(c=>c.spend>0).sort((a,b)=>(b.revenue/b.spend)-(a.revenue/a.spend))[0];
+  const worst=CAMPAIGNS.slice().filter(c=>c.spend>0).sort((a,b)=>(a.revenue/a.spend)-(b.revenue/b.spend))[0];
+  const kpis=`<div class="cards g6">
+    ${kpiCard('Spend',money(spend),'this month, all channels')}
+    ${kpiCard('Leads',leads,`${money(spend/leads)} each`)}
+    ${kpiCard('Measures booked',booked,`${Math.round(booked/leads*100)}% of leads`)}
+    ${kpiCard('Jobs won',jobs,`${money(spend/jobs)} per job`)}
+    ${kpiCard('Revenue',money(rev),'attributed to campaigns')}
+    ${kpiCard('Return',(rev/spend).toFixed(1)+'x',`${money(rev-spend)} over spend`)}
+  </div>`;
+  const rows=CAMPAIGNS.map(c=>{const cpl=c.leads?c.spend/c.leads:0,roas=c.spend?c.revenue/c.spend:0;
+    return `<tr><td><b>${esc(c.name)}</b><div class="tiny muted">${c.channel}</div></td>
+    <td class="num">${money(c.spend)}</td>
+    <td class="num">${c.impressions?c.impressions.toLocaleString():'—'}</td>
+    <td class="num">${c.clicks||'—'}</td>
+    <td class="num">${c.leads}</td>
+    <td class="num">${c.leads?money(cpl):'—'}</td>
+    <td class="num">${c.booked}</td>
+    <td class="num">${c.jobs}</td>
+    <td class="num">${money(c.revenue)}</td>
+    <td class="num ${roas>=3?'up':roas>0&&roas<1.5?'down':''}">${c.spend?roas.toFixed(1)+'x':'—'}</td>
+    <td><span class="pill ${c.status==='Active'?'g':'a'}">${c.status}</span></td>
+    <td class="num"><button class="btn sm" onclick="editSpend('${c.id}')">Budget</button></td></tr>`}).join('');
+  const table=panel('Campaign performance',`<div class="tbl-scroll"><table><thead><tr><th>Campaign</th><th class="num">Spend</th><th class="num">Impr</th><th class="num">Clicks</th><th class="num">Leads</th><th class="num">CPL</th><th class="num">Booked</th><th class="num">Jobs</th><th class="num">Revenue</th><th class="num">ROAS</th><th>Status</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`,'','tight');
+  const move=panel('Where the money should move',`<div style="padding:14px">
+    <div class="row" style="margin-bottom:10px"><div><div class="tiny muted">Best return</div><div style="font-weight:800">${esc(best.name)}</div>
+      <div class="tiny">${(best.revenue/best.spend).toFixed(1)}x on ${money(best.spend)}</div></div>
+      <div class="sp"></div><div style="text-align:right"><div class="tiny muted">Weakest</div><div style="font-weight:800">${esc(worst.name)}</div>
+      <div class="tiny">${worst.spend?(worst.revenue/worst.spend).toFixed(1)+'x':'no return'} on ${money(worst.spend)}</div></div></div>
+    <div class="note" style="margin-bottom:10px">${worst.spend?`Moving $300 a month out of ${esc(worst.name)} into ${esc(best.name)} keeps the budget flat and adds roughly ${money(Math.round(300*((best.revenue/best.spend)-(worst.revenue/worst.spend))))} of expected revenue.`:'Nothing to move right now.'}</div>
+    <button class="btn gold sm" onclick="shiftBudget('${worst.id}','${best.id}',300)">Move $300 from ${esc(worst.channel)} to ${esc(best.channel)}</button>
+  </div>`);
+  const seqs=panel('Drip campaigns',`<div style="padding:14px">${SEQUENCES.map(s=>`
+    <div class="card" style="padding:12px;margin-bottom:10px">
+      <div class="row"><div><b>${esc(s.name)}</b><div class="tiny muted">${esc(s.trigger)}</div></div><div class="sp"></div>
+        <span class="pill ${s.status==='Active'?'g':'a'}">${s.status}</span></div>
+      <div class="row" style="margin:9px 0;gap:16px">
+        <div><div class="tiny muted">Sent</div><b>${s.sent}</b></div>
+        <div><div class="tiny muted">Replies</div><b>${s.replies}</b></div>
+        <div><div class="tiny muted">Booked</div><b>${s.booked}</b></div>
+        <div class="sp"></div><button class="btn sm" onclick="toggleSeq('${s.id}')">${s.status==='Active'?'Pause':'Resume'}</button></div>
+      <div style="border-top:1px solid var(--line2);padding-top:8px">${s.steps.map(st=>`<div class="row" style="margin-bottom:5px;align-items:flex-start">
+        <span class="pill ${st.ch==='SMS'?'b':''}" style="flex:none">${st.ch}</span>
+        <span class="tiny muted" style="width:44px;flex:none">day ${st.d}</span>
+        <span class="tiny" style="color:var(--ink2)">${esc(st.text)}</span></div>`).join('')}</div>
+    </div>`).join('')}</div>`);
+  return kpis+`<div style="margin-top:14px">${table}</div><div class="cards g2" style="align-items:start"><div>${move}</div><div>${seqs}</div></div>`;
+}
+function editSpend(id){const c=CAMPAIGNS.find(x=>x.id===id);
+  const body=`<label>Monthly budget for ${esc(c.name)}</label><input id="es_spend" type="number" value="${c.spend}">
+   <div class="row" style="margin-top:10px"><button class="btn gold sm" onclick="saveSpend('${id}')">Save</button><button class="btn sm" onclick="closeModal()">Cancel</button></div>`;
+  modal('Campaign budget',body);}
+function saveSpend(id){const c=CAMPAIGNS.find(x=>x.id===id);c.spend=Number($('#es_spend').value)||0;save();log('Budget for '+c.name+' set to '+money(c.spend));toast('Budget updated');closeModal();render();}
+function shiftBudget(fromId,toId,amt){const f=CAMPAIGNS.find(c=>c.id===fromId),t=CAMPAIGNS.find(c=>c.id===toId);
+  f.spend=Math.max(0,f.spend-amt);t.spend+=amt;save();
+  log('Moved '+money(amt)+' from '+f.name+' to '+t.name);toast('Moved '+money(amt)+' into '+t.channel);render();}
+function toggleSeq(id){const s=SEQUENCES.find(x=>x.id===id);s.status=s.status==='Active'?'Paused':'Active';save();log('Sequence '+s.name+' '+s.status.toLowerCase());toast(s.name+' '+s.status.toLowerCase());render();}
+
+/* ---------- SEO ---------- */
+let SEO_TASKS=[
+ {t:'Publish the service page for outdoor kitchens with the Arizona heat copy',done:true,impact:'High'},
+ {t:'Add FAQ schema to the quote page so it can win the answer box',done:true,impact:'Medium'},
+ {t:'Get 10 more Google reviews, ask every installed job through the drip',done:false,impact:'High'},
+ {t:'Add 4 project pages with city names in the title (Gilbert, Chandler, Scottsdale, Laveen)',done:false,impact:'High'},
+ {t:'Fix the 2 missing alt tags on gallery images',done:false,impact:'Low'},
+ {t:'Build a backlink from the two builder partners',done:false,impact:'Medium'}
+];
+function renderSeo(){
+  const impr=KEYWORDS.reduce((a,k)=>a+k.impr,0),clicks=KEYWORDS.reduce((a,k)=>a+k.clicks,0);
+  const avgPos=KEYWORDS.reduce((a,k)=>a+k.pos,0)/KEYWORDS.length;
+  const top3=KEYWORDS.filter(k=>k.pos<=3).length;
+  const kpis=`<div class="cards g6">
+    ${kpiCard('Impressions',impr.toLocaleString(),'last 28 days')}
+    ${kpiCard('Clicks',clicks,`${(clicks/impr*100).toFixed(1)}% click rate`)}
+    ${kpiCard('Average position',avgPos.toFixed(1),`${top3} terms in the top 3`)}
+    ${kpiCard('Google Business',"5.0",'profile views 1,240 · calls 86')}
+    ${kpiCard('Reviews',"38",'all five star, 4 new this month')}
+    ${kpiCard('Pages indexed',"14",'sitemap submitted, 0 errors')}
+  </div>`;
+  const kw=panel('Keyword positions',`<div class="tbl-scroll"><table><thead><tr><th>Search term</th><th>Landing page</th><th class="num">Position</th><th class="num">Change</th><th class="num">Volume</th><th class="num">Clicks</th><th class="num">Impr</th></tr></thead><tbody>
+    ${KEYWORDS.slice().sort((a,b)=>a.pos-b.pos).map(k=>{const ch=k.prev-k.pos;
+      return `<tr><td><b>${esc(k.term)}</b></td><td class="tiny muted">${k.page}</td>
+      <td class="num"><b>${k.pos}</b></td>
+      <td class="num ${ch>0?'up':ch<0?'down':''}">${ch>0?'▲ '+ch:ch<0?'▼ '+Math.abs(ch):'—'}</td>
+      <td class="num">${k.vol.toLocaleString()}</td><td class="num">${k.clicks}</td><td class="num">${k.impr.toLocaleString()}</td></tr>`}).join('')}
+  </tbody></table></div>`,'','tight');
+  const pages=panel('Page health',`<div style="padding:14px">${[['Home',96],['Services',92],['Gallery',88],['Process',85],['Quote',94],['Book a measure',90]].map(([p,s])=>`
+    <div class="row" style="margin-bottom:8px"><div style="width:110px;font-size:11.5px;font-weight:700">${p}</div>
+    <div class="bar ${s>=90?'g':''}" style="flex:1"><i style="width:${s}%"></i></div><div style="width:34px;text-align:right;font-size:11.5px;font-weight:800">${s}</div></div>`).join('')}
+    <div class="note" style="margin-top:8px">Titles, meta descriptions, canonical tags, Open Graph and LocalBusiness, Service, FAQ and Breadcrumb schema are live on every page. Sitemap and robots are published.</div></div>`);
+  const tasks=panel('SEO task list',`<div style="padding:14px">${SEO_TASKS.map((t,i)=>`
+    <div class="row" style="margin-bottom:8px;align-items:flex-start">
+      <input type="checkbox" ${t.done?'checked':''} onchange="toggleSeo(${i})" style="width:auto;margin-top:3px">
+      <div style="flex:1"><div class="tiny ${t.done?'muted':''}" style="${t.done?'text-decoration:line-through':''}">${esc(t.t)}</div></div>
+      <span class="pill ${t.impact==='High'?'r':t.impact==='Medium'?'a':''}">${t.impact}</span></div>`).join('')}
+    <div class="note" style="margin-top:6px">${SEO_TASKS.filter(t=>!t.done).length} open, ${SEO_TASKS.filter(t=>t.done).length} done.</div></div>`);
+  const local=panel('Local pack and citations',`<div style="padding:14px">
+    <div class="row" style="margin-bottom:10px"><div><div class="tiny muted">Rank in the Laveen map pack</div><div style="font-family:'Playfair Display',serif;font-size:22px">#1</div></div>
+    <div class="sp"></div><div style="text-align:right"><div class="tiny muted">Phoenix map pack</div><div style="font-family:'Playfair Display',serif;font-size:22px">#4</div></div></div>
+    <div class="tiny muted" style="margin-bottom:8px">Citations consistent on Google, Apple Maps, Bing Places, Yelp and Nextdoor. Hours, address and phone match the site exactly.</div>
+    <button class="btn sm" onclick="toast('Review request queued for the 6 most recent installs')">Ask for reviews</button></div>`);
+  return kpis+`<div style="margin-top:14px">${kw}</div><div class="cards g2" style="align-items:start"><div>${pages}${local}</div><div>${tasks}</div></div>`;
+}
+function toggleSeo(i){SEO_TASKS[i].done=!SEO_TASKS[i].done;save();render();}
+
+/* ---------- LOCATIONS ---------- */
+function renderLocations(){
+  const totalRev=ZIPS.reduce((a,z)=>a+z.revenue,0),totalLeads=ZIPS.reduce((a,z)=>a+z.leads,0);
+  const kpis=`<div class="cards g4">
+    ${kpiCard('ZIPs worked',ZIPS.length,`${totalLeads} leads across them`)}
+    ${kpiCard('Revenue by ZIP',money(totalRev),'attributed this month')}
+    ${kpiCard('Best ZIP','85251','Scottsdale, '+money(12900)+' on '+money(410))}
+    ${kpiCard('Radius','22 mi','from the Laveen shop')}
+  </div>`;
+  const cols=[
+    {name:'West valley',zips:['85323','85338','85339','85345','85392','85308']},
+    {name:'Central Phoenix',zips:['85009','85014','85016','85018','85021','85032','85035','85041','85042','85045']},
+    {name:'East valley',zips:['85202','85210','85225','85226','85233','85234','85249','85251','85253','85254','85258','85281','85295','85142']}
+  ];
+  const map=`<div style="padding:14px;background:linear-gradient(160deg,#FBF7EF,#F4EEE3);border-radius:10px">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+    ${cols.map(c=>`<div><div class="tiny" style="font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--gold3);margin-bottom:7px">${c.name}</div>
+      ${c.zips.map(z=>{const d=ZIPS.find(x=>x.zip===z);const rev=d?d.revenue:0;
+        const bg=rev>8000?'linear-gradient(135deg,var(--gold2),var(--gold))':rev>3000?'rgba(216,181,121,.45)':'#EFE8DA';
+        return `<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+          <span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${bg};flex:none"></span>
+          <span class="tiny mono" style="font-weight:700">${z}</span>
+          <span class="tiny muted" style="margin-left:auto">${d?money(rev):'—'}</span></div>`}).join('')}
+      </div>`).join('')}
+    </div>
+    <div class="note" style="margin-top:10px">Darker tiles are ZIPs with revenue this month. Grey tiles are inside the service area with no job yet.</div></div>`;
+  const table=`<div class="tbl-scroll"><table><thead><tr><th>ZIP</th><th>City</th><th class="num">Leads</th><th class="num">Jobs</th><th class="num">Revenue</th><th class="num">Spend</th><th class="num">Cost per job</th><th class="num">Conversion</th></tr></thead><tbody>
+    ${ZIPS.slice().sort((a,b)=>b.revenue-a.revenue).map(z=>`<tr><td><b>${z.zip}</b></td><td>${esc(z.city)}</td>
+      <td class="num">${z.leads}</td><td class="num">${z.jobs}</td><td class="num"><b>${money(z.revenue)}</b></td>
+      <td class="num">${money(z.spend)}</td><td class="num">${z.jobs?money(z.spend/z.jobs):'—'}</td>
+      <td class="num">${z.leads?Math.round(z.jobs/z.leads*100)+'%':'—'}</td></tr>`).join('')}
+  </tbody></table></div>`;
+  return kpis+`<div class="panel" style="margin-top:14px"><div class="hd"><h2>Service area</h2><div class="sp"></div><span class="pill gold">22 mile radius</span></div><div class="bd">${map}</div></div>`
+    +panel('ZIP performance',table,'','tight');
+}
+
+/* ---------- MESSAGES ---------- */
+let openThread=null;
+function renderMessages(){
+  const t=MESSAGES.find(m=>m.id===openThread)||MESSAGES[0];openThread=t?t.id:null;
+  const list=`<div style="border-right:1px solid var(--line2)">${MESSAGES.map(m=>`
+    <div onclick="openThread='${m.id}';renderMessages()" style="padding:11px 13px;border-bottom:1px solid var(--line2);cursor:pointer;background:${t&&m.id===t.id?'#FFFCF5':'#fff'}">
+      <div class="row"><b class="tiny">${esc(m.with)}</b><div class="sp"></div>
+      ${m.unread?`<span class="pill gold">${m.unread}</span>`:''}</div>
+      <div class="tiny muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.msgs[m.msgs.length-1].text)}</div>
+      <div class="tiny muted">${m.channel} · ${esc(m.msgs[m.msgs.length-1].at)}</div></div>`).join('')}</div>`;
+  const conv=t?`<div style="padding:13px;min-height:220px;max-height:340px;overflow-y:auto;background:#FDFBF7">
+    ${t.msgs.map(m=>`<div style="margin-bottom:9px;text-align:${m.from==='me'?'right':'left'}">
+      <div style="display:inline-block;max-width:78%;text-align:left;padding:8px 11px;border-radius:12px;font-size:12.5px;
+        background:${m.from==='me'?'var(--ink)':'#fff'};color:${m.from==='me'?'#F7F1E6':'var(--ink)'};border:1px solid ${m.from==='me'?'var(--ink)':'var(--line)'}">
+        ${esc(m.text)}</div><div class="tiny muted" style="margin-top:2px">${esc(m.at)}</div></div>`).join('')}
+    </div>
+    <div style="padding:11px;border-top:1px solid var(--line2)"><div class="row">
+      <input id="msgIn" placeholder="Type a reply" onkeydown="if(event.key==='Enter')sendMsg()">
+      <button class="btn gold sm" onclick="sendMsg()">Send</button>
+      <button class="btn sm" onclick="agentReply()">Draft with agent</button></div></div>`
+    :'<div class="empty">No conversation selected.</div>';
+  return `<div class="panel"><div class="hd"><h2>Messages</h2><div class="sp"></div>
+    <span class="pill a">${MESSAGES.reduce((a,m)=>a+m.unread,0)} unread</span></div>
+    <div class="bd tight" style="display:grid;grid-template-columns:290px 1fr">${list}${conv}</div></div>
+    <div class="note">Texts and emails run through the same number the leads came in on, so a reply never lands in someone's personal phone.</div>`;
+}
+function sendMsg(){const el=$('#msgIn');if(!el||!el.value.trim())return;const t=MESSAGES.find(m=>m.id===openThread);
+  t.msgs.push({from:'me',text:el.value.trim(),at:'just now'});t.unread=0;save();log('Reply sent to '+t.with);renderMessages();}
+function agentReply(){const t=MESSAGES.find(m=>m.id===openThread);
+  const last=t.msgs[t.msgs.length-1].text;
+  const draft=`Hi ${t.with.split(' ')[0]}, Elias at EK Designs. ${/slab|showroom|saturday/i.test(last)?'Saturday morning works, come by the shop at 9 and I will have three warm whites pulled for you.':'Thanks for getting back to me. I can hold your template date this week, just say the word.'}`;
+  PENDING.unshift({id:uid('p'),type:'SMS',title:'Reply to '+t.with,body:draft,detail:'Drafted from the thread. Sends from the shop number.',cta:'Approve and send'});
+  save();log('Agent drafted a reply for '+t.with);toast('Draft added to the approval queue');render();}
+
+/* ---------- TEAM ---------- */
+function renderTeam(){
+  const kpis=`<div class="cards g4">${CREWS.map(c=>`<div class="card kpi"><div class="lab">${esc(c.role)}</div>
+    <div class="val" style="font-size:20px">${esc(c.name)}</div>
+    <div class="dt">${c.jobs} jobs · ${money(c.revenue)}</div>
+    <div class="bar" style="margin-top:8px"><i style="width:${c.util}%"></i></div>
+    <div class="tiny muted" style="margin-top:3px">${c.util}% booked</div></div>`).join('')}</div>`;
+  const table=`<div class="tbl-scroll"><table><thead><tr><th>Person</th><th>Role</th><th class="num">Jobs this month</th><th class="num">Revenue touched</th><th class="num">Utilization</th><th></th></tr></thead><tbody>
+    ${CREWS.map((c,i)=>`<tr><td><div class="row"><div class="avatar">${ini(c.name)}</div><b>${esc(c.name)}</b></div></td>
+      <td class="tiny">${esc(c.role)}</td><td class="num">${c.jobs}</td><td class="num">${money(c.revenue)}</td>
+      <td class="num">${c.util}%</td><td class="num"><button class="btn sm" onclick="toast('${esc(c.name)}: ${c.jobs} jobs, ${c.util}% booked this month')">Detail</button></td></tr>`).join('')}
+  </tbody></table></div>`;
+  return kpis+`<div class="panel" style="margin-top:14px"><div class="hd"><h2>The crew</h2><div class="sp"></div><span class="pill">4 people</span></div><div class="bd tight">${table}</div></div>
+    <div class="panel"><div class="hd"><h2>What the agent takes off the office</h2></div><div class="bd">
+      <div class="note">Rosa handles the phone, the schedule, the deposits and the follow-ups. The agent drafts the follow-up texts, the quote reminders, the review requests and the invoice chasers, and she approves them in one place instead of writing each one.</div>
+      <div class="cards g3" style="margin-top:10px">
+        <div class="card" style="padding:11px"><div class="tiny muted">Texts drafted this month</div><div style="font-family:'Playfair Display',serif;font-size:22px">214</div></div>
+        <div class="card" style="padding:11px"><div class="tiny muted">Hours saved, estimated</div><div style="font-family:'Playfair Display',serif;font-size:22px">26</div></div>
+        <div class="card" style="padding:11px"><div class="tiny muted">Approvals waiting</div><div style="font-family:'Playfair Display',serif;font-size:22px">${PENDING.length}</div></div>
+      </div></div></div>`;
+}
+
+/* ---------- SETTINGS ---------- */
+function renderSettings(){
+  const rates=Object.keys(RATE).map(s=>`<div class="row" style="margin-bottom:6px"><div style="width:110px" class="tiny"><b>${s}</b></div>
+    <input type="number" value="${RATE[s]}" onchange="RATE['${s}']=Number(this.value);saveRates()" style="width:90px">
+    <span class="tiny muted">per sq ft installed</span></div>`).join('');
+  const integ=[['Google Business Profile','Connected','Review requests and map pack data flowing in','g'],
+    ['Google Ads','Connected','Spend, clicks and conversions import nightly','g'],
+    ['Local Services Ads','Connected','Calls and messages tagged by campaign','g'],
+    ['Twilio number','Connected','(480) 525-4623 for texts and calls','g'],
+    ['Stripe','Connected','Deposits and invoice payments','g'],
+    ['QuickBooks','Not connected','Optional, invoices export as CSV today','a']];
+  return `<div class="cards g2" style="align-items:start">
+    <div>${panel('Business',`<div class="grid-in">
+      <div><label>Business name</label><input id="st_name" value="${esc(BIZ.name)}"></div>
+      <div><label>Phone</label><input id="st_phone" value="${esc(BIZ.phone)}"></div>
+      <div><label>Email</label><input id="st_email" value="${esc(BIZ.email)}"></div>
+      <div><label>Address</label><input id="st_addr" value="${esc(BIZ.addr)}"></div>
+      <div><label>Hours</label><input id="st_hours" value="${esc(BIZ.hours)}"></div>
+      <div class="row"><button class="btn gold sm" onclick="saveBiz()">Save</button></div></div>`)}
+      ${panel('Stone pricing',`<div>${rates}<div class="note" style="margin-top:8px">Every quote, estimate range and invoice reads from this table, so a price change lands everywhere at once.</div></div>`)}</div>
+    <div>${panel('Connected systems',`<div>${integ.map(([n,s,d,c])=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line2)">
+      <div style="flex:1"><b class="tiny">${n}</b><div class="tiny muted">${d}</div></div><span class="pill ${c}">${s}</span></div>`).join('')}</div>`)}
+      ${panel('Demo data',`<div class="note" style="margin-bottom:10px">This dashboard runs on a saved demo dataset in this browser so it works with no server. Reset it to get the original leads, jobs and invoices back.</div>
+        <button class="btn sm" onclick="resetDemo()">Reset demo data</button>`)}
+      ${panel('Access',`<div class="note">The dashboard is behind the access code and marked noindex, so it never shows up in search. Staff can be given a view without ad spend on request.</div>`)}</div></div>`;
+}
+function saveBiz(){BIZ.name=$('#st_name').value;BIZ.phone=$('#st_phone').value;BIZ.email=$('#st_email').value;BIZ.addr=$('#st_addr').value;BIZ.hours=$('#st_hours').value;
+  save();log('Business details updated');toast('Saved');}
+function saveRates(){save();log('Stone pricing table updated');toast('Pricing updated everywhere');}
+function resetDemo(){try{localStorage.removeItem(STORE)}catch(e){};location.reload();}
+/* ============ EK Agent: chat, answers from real records, actions behind approval ============ */
+let AGENT=[{from:'agent',text:"Morning Elias. I have the shop open. Ask me anything about the book, or tell me what to get done and I will draft it for your approval."}];
+const VIEW_META={today:['Dashboard','Everything happening in the shop today'],agent:['EK Agent','Ask, draft and approve without leaving the screen'],
+ leads:['Leads','Every inquiry, what they asked for and when the next touch is'],jobs:['Jobs','From measure to paid, one board'],
+ quotes:['Quotes & Invoices','What is out, what is owed and what came in'],booking:['Schedule','Measures, installs and showroom visits'],
+ campaigns:['Campaigns','Spend, cost per lead and what the ads return'],seo:['SEO & Local','Rankings, page health and the local pack'],
+ locations:['Locations','Where the work is coming from'],messages:['Messages','Texts and email on the shop number'],
+ team:['Team','Who is on what'],settings:['Settings','Business details, pricing and connections']};
+
+function renderAgent(){
+  const chat=AGENT.map(m=>`<div style="margin-bottom:11px;display:flex;gap:9px;flex-direction:${m.from==='me'?'row-reverse':'row'}">
+      ${m.from==='me'?'':`<div class="avatar" style="background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241B0C;flex:none">EK</div>`}
+      <div style="max-width:80%;padding:10px 13px;border-radius:12px;font-size:12.8px;line-height:1.6;
+        background:${m.from==='me'?'var(--ink)':'#fff'};color:${m.from==='me'?'#F7F1E6':'var(--ink)'};border:1px solid ${m.from==='me'?'var(--ink)':'var(--line)'}">
+        ${esc(m.text)}${m.action?`<div style="margin-top:9px"><button class="btn sm ${m.action.done?'':'gold'}" ${m.action.done?'disabled':''} onclick="approvePending('${m.action.id}')">${m.action.done?'Approved':esc(m.action.cta)}</button></div>`:''}
+      </div></div>`).join('');
+  const chips=['Who do I need to follow up with today?','What is my cost per lead?','Which campaign is wasting money?','Draft follow-up texts','Draft an invoice','How are we ranking on Google?','What is in the shop right now?'];
+  const left=`<div class="panel" style="margin-bottom:0;display:flex;flex-direction:column;min-height:520px">
+    <div class="hd"><h2>EK Agent</h2><div class="sp"></div><span class="pill g">Reading live records</span></div>
+    <div class="bd" style="flex:1;max-height:400px;overflow-y:auto;background:#FDFBF7" id="agentScroll">${chat}</div>
+    <div style="padding:10px 12px;border-top:1px solid var(--line2)">
+      <div class="selrow" style="margin-bottom:8px">${chips.map(c=>`<button onclick="askAgent('${c.replace(/'/g,"\\'")}')">${esc(c)}</button>`).join('')}</div>
+      <div class="row"><input id="agentIn" placeholder="Ask anything, or tell me what to get done" onkeydown="if(event.key==='Enter')sendAgent()">
+        <button class="btn gold" onclick="sendAgent()">Send</button></div></div></div>`;
+  const right=`${panel('Waiting on you',PENDING.length?PENDING.map(p=>`
+      <div class="card" style="padding:11px;margin-bottom:9px;border-color:#EADFC8;background:#FFFDF7">
+        <div class="row"><span class="pill gold">${esc(p.type)}</span><div class="sp"></div></div>
+        <div style="font-weight:800;font-size:12.5px;margin-top:5px">${esc(p.title)}</div>
+        <div class="tiny" style="color:var(--ink2);margin-top:4px;line-height:1.55">${esc(p.body)}</div>
+        <div class="tiny muted" style="margin-top:5px">${esc(p.detail||'')}</div>
+        <div class="row" style="margin-top:8px"><button class="btn sm gold" onclick="approvePending('${p.id}')">${esc(p.cta)}</button>
+        <button class="btn sm" onclick="rejectPending('${p.id}')">Dismiss</button></div></div>`).join('')
+    :'<div class="empty">Nothing waiting. Every draft has been handled.</div>',`<span class="pill">${PENDING.length}</span>`)}
+    ${panel('Activity',`<div>${ACTIVITY.slice(0,9).map(a=>`<div class="row" style="margin-bottom:6px;align-items:flex-start">
+      <span class="tiny muted mono" style="width:62px;flex:none">${a.at}</span><span class="tiny" style="color:var(--ink2)">${esc(a.text)}</span></div>`).join('')}</div>`)}`;
+  return `<div class="cards" style="grid-template-columns:1.45fr .85fr;align-items:start">${left}<div>${right}</div></div>`;
+}
+function sendAgent(){const el=$('#agentIn');const t=(el&&el.value.trim())||'';if(!t)return;askAgent(t);}
+function askAgent(text){
+  AGENT.push({from:'me',text});
+  const r=respond(text.toLowerCase(),text);
+  AGENT.push({from:'agent',text:r.text,action:r.action});
+  save();render();
+  setTimeout(()=>{const s=$('#agentScroll');if(s)s.scrollTop=s.scrollHeight},40);
+}
+function respond(q,raw){
+  const m=mtd();
+  const due=LEADS.filter(l=>l.xdate&&l.xdate<=TODAY&&!['Lost','Won'].includes(l.stage));
+  const inShop=JOBS.filter(j=>['Template','Fabrication','Approved'].includes(j.stage));
+  const uninv=JOBS.filter(j=>!INVOICES.find(i=>i.jobId===j.id)&&['Installed','Install scheduled','Approved','Fabrication'].includes(j.stage));
+  const worst=CAMPAIGNS.filter(c=>c.spend>0).sort((a,b)=>(a.revenue/a.spend)-(b.revenue/b.spend))[0];
+  const best=CAMPAIGNS.filter(c=>c.spend>0).sort((a,b)=>(b.revenue/b.spend)-(a.revenue/a.spend))[0];
+  const overdue=INVOICES.filter(i=>i.status!=='Paid'&&i.due<TODAY);
+
+  if(/follow|who.*(call|reach|need)|due today|next touch/.test(q)){
+    if(!due.length)return {text:'Nobody is past their next touch right now. The soonest is '+fmtLong(LEADS.filter(l=>l.xdate).sort((a,b)=>a.xdate<b.xdate?-1:1)[0].xdate)+'.'};
+    return {text:`${due.length} people are due or overdue: ${due.slice(0,5).map(l=>l.name.split(' ')[0]+' ('+l.project.toLowerCase()+', '+rel(l.xdate)+')').join(', ')}${due.length>5?' and '+(due.length-5)+' more':''}. Want me to draft the texts?`,
+      action:draftFollowUps()};
+  }
+  if(/cost per lead|cpl|lead cost/.test(q))
+    return {text:`You are at ${money(m.cpl)} a lead this month: ${money(m.spend)} of spend across ${m.leads} leads. Local Services is the cheapest at ${money(1200/14)} and Meta is the most expensive at ${money(900/6)}.`};
+  if(/roas|return|wasting|budget|spend|ads/.test(q)){
+    if(!worst)return {text:'No paid spend is running right now.'};
+    return {text:`${worst.name} is the weakest at ${(worst.revenue/worst.spend).toFixed(1)}x, so ${money(worst.spend)} is buying ${money(worst.revenue)}. ${best.name} is at ${(best.revenue/best.spend).toFixed(1)}x. Moving $300 a month across keeps the budget flat and adds about ${money(Math.round(300*((best.revenue/best.spend)-(worst.revenue/worst.spend))))} of expected revenue.`,
+      action:{id:uid('p'),type:'Budget',cta:'Move $300 across',title:'Shift $300 from '+worst.channel+' to '+best.channel,body:'Budget moves in the campaign table and every KPI updates from it.',detail:'Reversible at any time from Campaigns.',exec:()=>{shiftBudget(worst.id,best.id,300)}}};
+  }
+  if(/invoice|bill|charge/.test(q)){
+    if(!uninv.length)return {text:'Every finished job already has an invoice. Nothing to bill right now.'};
+    const j=uninv[0];
+    return {text:`${j.client}'s ${j.project.toLowerCase()} is ${j.stage.toLowerCase()} and has no invoice yet. That is ${money(j.value)} plus tax. Draft it?`,
+      action:{id:uid('p'),type:'Invoice',cta:'Create the invoice',title:'Invoice '+j.client+' · '+j.id,body:j.stone+' '+j.project.toLowerCase()+', '+j.sqft+' sq ft · '+money(j.value)+' plus tax',detail:'Posts to Quotes & Invoices with a 14 day due date and a 50% deposit line.',
+        exec:()=>{invoiceJob(j.id)}}};
+  }
+  if(/drip|campaign|sequence|nurture/.test(q)){
+    const s=SEQUENCES[0];
+    return {text:`Three drips are running. The new lead drip has sent ${s.sent} messages, pulled ${s.replies} replies and booked ${s.booked} measures. The quoted-not-approved drip is the one making money: ${SEQUENCES[1].booked} measures from ${SEQUENCES[1].sent} sends.`,
+      action:{id:uid('p'),type:'Drip',cta:'Add a win-back drip',title:'Win-back drip for lost leads',body:'Day 30 and day 60 texts to the 4 leads marked lost, with the current slab special.',detail:'Nothing sends until you approve it.',exec:()=>{SEQUENCES.push({id:uid('s'),name:'Win-back, lost leads',trigger:'Lead marked lost',status:'Active',steps:[{d:30,ch:'SMS',text:'{first}, we have new slabs in and the price came down on quartz. Still interested?'},{d:60,ch:'Email',text:'Closing the loop: here is what a 60 sq ft kitchen runs today.'}],sent:0,replies:0,booked:0})}}};
+  }
+  if(/seo|rank|google|review|local/.test(q)){
+    const top=KEYWORDS.slice().sort((a,b)=>a.pos-b.pos)[0];
+    const movers=KEYWORDS.filter(k=>k.prev>k.pos).length;
+    return {text:`${top.terms||top.term} sits at position ${top.pos} and ${movers} terms moved up this month. Impressions are ${KEYWORDS.reduce((a,k)=>a+k.impr,0).toLocaleString()} with a ${(KEYWORDS.reduce((a,k)=>a+k.clicks,0)/KEYWORDS.reduce((a,k)=>a+k.impr,0)*100).toFixed(1)}% click rate. The map pack is number one in Laveen and four in Phoenix.`,
+      action:{id:uid('p'),type:'Reviews',cta:'Send review requests',title:'Ask the last 6 installs for a review',body:'One text each with the Google link. Reviews are the cheapest ranking you can buy.',detail:'Sends from the shop number, one per client.',exec:()=>{}}};
+  }
+  if(/shop|fabricat|install|pipeline|job/.test(q)){
+    return {text:`${inShop.length} jobs are in the shop: ${inShop.map(j=>j.client.split(' ')[0]+' ('+j.stage.toLowerCase()+')').join(', ')}. ${JOBS.filter(j=>j.stage==='Install scheduled').length} installs are scheduled, next one ${fmtLong(JOBS.filter(j=>j.install).sort((a,b)=>a.install<b.install?-1:1)[0].install)}. Open pipeline is ${money(m.openPipeline)}.`};
+  }
+  if(/revenue|money|collect|paid|owed|outstanding/.test(q)){
+    return {text:`${money(m.revenue)} has been collected this month and ${money(m.invoiced)} is still out${overdue.length?', with '+money(overdue.reduce((a,i)=>a+invTotals(i).total,0))+' of it past due':''}. Ad spend is ${money(m.spend)}, so you are running ${m.roas.toFixed(1)}x.`};
+  }
+  if(/schedule|book|measure|calendar|slot/.test(q)){
+    const today=BOOKINGS.filter(b=>b.date===TODAY);
+    return {text:today.length?`Today is ${today.map(b=>b.time+' '+b.type.toLowerCase()+' for '+b.client).join(', ')}. Three measure slots a day are still open this week.`:'Nothing booked today. Want me to offer the open measure slots to the newest leads?',
+      action:today.length?null:{id:uid('p'),type:'SMS batch',cta:'Offer slots',title:'Offer this week’s measure slots to 6 new leads',body:'Hi {first}, we have measure openings tomorrow and Thursday. Want one?',detail:'Six texts, one per lead.',exec:()=>{}}};
+  }
+  if(/text|message|email|reach/.test(q))return {text:'Tell me who and what to say, or say "follow-up texts" and I will write them from the record. Everything waits for your approval before it sends.'};
+  if(/lead|how many|conversion/.test(q))
+    return {text:`${LEADS.length} leads on the board: ${LEADS.filter(l=>l.stage==='New').length} new, ${LEADS.filter(l=>l.stage==='Contacted').length} contacted, ${LEADS.filter(l=>['Measure booked','Measured'].includes(l.stage)).length} booked a measure, ${LEADS.filter(l=>l.stage==='Won').length} won. That is ${Math.round(LEADS.filter(l=>l.stage==='Won').length/LEADS.length*100)}% closed from every inquiry.`};
+  if(/quote|estimate|price/.test(q))
+    return {text:`Quotes price at ${Object.entries(RATE).map(([s,r])=>s+' $'+r).join(', ')} per square foot installed. A 60 sq ft kitchen runs ${money(60*78)} to ${money(60*92)} depending on the stone, plus the ${money(650)} fabrication and install line.`};
+  return {text:"I can pull any number in this dashboard or draft the work. Try: who needs a follow-up, what is my cost per lead, which campaign is wasting money, draft an invoice, or how are we ranking on Google."};
+}
+function draftFollowUps(){
+  const due=LEADS.filter(l=>l.xdate&&l.xdate<=TODAY&&!['Lost','Won'].includes(l.stage));
+  return {id:uid('p'),type:'SMS batch',cta:'Approve and send '+due.length+' texts',
+    title:'Follow up with '+due.length+' leads due today',
+    body:'Hi {first}, Elias at EK Designs. Still want a price on your '+'{project}? I can send a range today or book a free measure this week.',
+    detail:due.map(l=>l.name).join(', '),
+    exec:()=>{due.forEach(l=>{l.touches.push({type:'SMS',at:TODAY});if(l.stage==='New')l.stage='Contacted';l.xdate=daysAhead(3)})}};
+}
+function agentFollowUps(){const p=draftFollowUps();PENDING.unshift(p);save();go('agent');toast('Draft added to the queue');}
+function agentDunning(){const od=INVOICES.filter(i=>i.status!=='Paid'&&i.due<TODAY);
+  if(!od.length){toast('Nothing past due');return}
+  PENDING.unshift({id:uid('p'),type:'Email batch',cta:'Approve and send reminders',title:'Payment reminders for '+od.length+' invoices',
+    body:'A short reminder per invoice with the balance and a payment link.',detail:od.map(i=>i.client+' '+money(invTotals(i).total)).join(', '),exec:()=>{}});
+  save();go('agent');toast('Reminder draft added');}
+function approvePending(id){
+  const p=PENDING.find(x=>x.id===id);if(!p)return;
+  try{if(p.exec)p.exec()}catch(e){}
+  PENDING=PENDING.filter(x=>x.id!==id);
+  if(p.type==='SMS batch'||p.type==='SMS')MESSAGES.unshift({id:uid('m'),with:'Batch send',channel:'SMS',unread:0,msgs:[{from:'me',text:p.body,at:'just now'}]});
+  AGENT=AGENT.map(m=>m.action&&m.action.id===id?Object.assign({},m,{action:Object.assign({},m.action,{done:true})}):m);
+  log('Approved: '+p.title);save();toast('Approved and done');render();
+}
+function rejectPending(id){const p=PENDING.find(x=>x.id===id);PENDING=PENDING.filter(x=>x.id!==id);log('Dismissed: '+(p?p.title:''));save();render();}
+/* ============ boot, routing, modals, search ============ */
+let CURRENT='today';
+const RENDER={today:renderToday,agent:renderAgent,leads:renderLeads,jobs:renderJobs,quotes:renderQuotes,
+  booking:renderBooking,campaigns:renderCampaigns,seo:renderSeo,locations:renderLocations,
+  messages:renderMessages,team:renderTeam,settings:renderSettings};
+function go(v){if(!RENDER[v])v='today';CURRENT=v;try{history.replaceState(null,'','#'+v)}catch(e){}
+  document.querySelectorAll('.rail a.nav').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  const meta=VIEW_META[v]||['Dashboard',''];
+  document.getElementById('vTitle').textContent=meta[0];
+  document.getElementById('vSub').textContent=meta[1];
+  render();window.scrollTo({top:0,behavior:'smooth'});}
+function render(){
+  const host=document.getElementById('view');if(!host)return;
+  try{host.innerHTML=RENDER[CURRENT]()}catch(e){host.innerHTML='<div class="panel"><div class="bd">Something failed to render: '+esc(e.message)+'</div></div>';console.error(e)}
+  const nl=document.getElementById('navLeads');if(nl)nl.textContent=LEADS.filter(l=>!['Won','Lost'].includes(l.stage)).length;
+  const nb=document.getElementById('navBadge');if(nb)nb.textContent=PENDING.length;
+}
+/* modal */
+function modal(title,body,wide){
+  const h=document.getElementById('modalHost');
+  h.innerHTML=`<div onclick="if(event.target===this)closeModal()" style="position:fixed;inset:0;background:rgba(36,31,24,.42);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:44px 16px;overflow-y:auto">
+    <div style="background:#fff;border-radius:14px;max-width:${wide?'900px':'600px'};width:100%;box-shadow:0 30px 80px rgba(36,31,24,.3)">
+      <div class="row" style="padding:13px 16px;border-bottom:1px solid var(--line2)">
+        <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:600">${esc(title)}</div><div class="sp"></div>
+        <button class="btn sm" onclick="closeModal()">Close</button></div>
+      <div style="padding:16px">${body}</div></div></div>`;
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modalHost').innerHTML='';document.body.style.overflow='';}
+/* search */
+function globalSearch(q){
+  const host=document.getElementById('view');if(!host)return;
+  q=(q||'').trim().toLowerCase();
+  if(q.length<2){if(window.__searchOpen){window.__searchOpen=false;render()}return}
+  const hits=[];
+  LEADS.forEach(l=>{if((l.name+' '+l.zip+' '+l.city+' '+l.phone).toLowerCase().includes(q))hits.push({t:'Lead',n:l.name,d:l.project+' · '+l.zip,f:()=>leadDrawer(l.id)})});
+  JOBS.forEach(j=>{if((j.client+' '+j.zip+' '+j.id+' '+j.address).toLowerCase().includes(q))hits.push({t:'Job',n:j.client+' · '+j.id,d:j.stage+' · '+money(j.value),f:()=>jobDrawer(j.id)})});
+  INVOICES.forEach(i=>{if((i.client+' '+i.no).toLowerCase().includes(q))hits.push({t:'Invoice',n:i.no,d:i.client+' · '+money(invTotals(i).total),f:()=>viewInvoice(i.id)})});
+  window.__searchOpen=true;
+  host.innerHTML=`<div class="panel"><div class="hd"><h2>${hits.length} matches for “${esc(q)}”</h2></div><div class="bd tight">
+    ${hits.length?hits.slice(0,12).map((h,i)=>`<div onclick="closeModal();(${''})||window.__hits[${i}]()" style="display:none"></div>`).join(''):''}
+    ${hits.length?hits.slice(0,12).map((h,i)=>`<div onclick="runHit(${i})" style="padding:10px 14px;border-bottom:1px solid var(--line2);cursor:pointer;display:flex;gap:10px;align-items:center">
+      <span class="pill">${h.t}</span><b>${esc(h.n)}</b><span class="tiny muted">${esc(h.d)}</span><div class="sp"></div><span class="tiny" style="color:var(--gold3)">Open →</span></div>`).join(''):'<div class="empty">Nothing matched. Try a name, ZIP or invoice number.</div>'}
+  </div></div>`;
+  window.__hits=hits;
+}
+function runHit(i){const h=window.__hits[i];if(!h)return;h.f();}
+/* bring in anything the public site captured, so the funnel and the dashboard are one system */
+function mergeWeb(){
+  let added=0, booked=0;
+  let web=[];try{web=JSON.parse(localStorage.getItem('ek_leads_v1')||'[]')}catch(e){}
+  web.forEach(w=>{
+    if(!w||!w.name)return;
+    if(LEADS.some(l=>l.name===w.name&&(l.phone||'')===(w.phone||'')))return;
+    const stone=(w.material&&RATE[w.material])?w.material:'Quartz';
+    const sqft=Number(w.sqft)||60;
+    const stage=(w.status==='Measure booked'||w.status==='Measure requested')?'Measure booked':(w.status==='Range shown'?'Contacted':'New');
+    LEADS.unshift({id:w.id||uid('L-'),name:w.name,phone:w.phone||'',email:w.email||'',zip:w.zip||'',city:'',
+      source:w.source||'Website',campaign:'',project:w.project||'Kitchen',stone,sqft,edge:w.edge||'Eased',stage,
+      created:w.createdAt||TODAY,xdate:TODAY,
+      estimate:w.estimate||[Math.round(sqft*RATE[stone]*0.9/100)*100,Math.round(sqft*RATE[stone]*1.15/100)*100],
+      notes:[w.note||'Came in from the website'],touches:[]});
+    added++;
+  });
+  let wb=[];try{wb=JSON.parse(localStorage.getItem('ek_bookings_v1')||'[]')}catch(e){}
+  wb.forEach(b=>{
+    if(!b||!b.name)return;
+    if(BOOKINGS.some(x=>x.client===b.name&&x.date===b.date))return;
+    const z=(String(b.addr||'').match(/\d{5}/)||[''])[0];
+    BOOKINGS.push({id:b.id||uid('B-'),type:b.type||'Measure',date:b.date,time:b.time||'10:30 AM',client:b.name,jobId:null,zip:z,crew:'Marco',status:'Confirmed'});
+    booked++;
+  });
+  if(added||booked){save();log(added+' lead(s) and '+booked+' booking(s) arrived from the website');}
+  return {added,booked};
+}
+/* gate */
+function unlock(){
+  const v=(document.getElementById('gateCode')||{}).value||'';
+  if(v.trim()==='ek2026'){try{sessionStorage.setItem('ek_auth','1')}catch(e){}
+    document.getElementById('ekGate').style.display='none';toast('Welcome back, Elias')}
+  else{toast('That code is not right');}
+}
+try{if(sessionStorage.getItem('ek_auth')==='1'){const g=document.getElementById('ekGate');if(g)g.style.display='none'}}catch(e){}
+/* boot */
+load();
+const __web=mergeWeb();
+document.querySelectorAll('.rail a.nav').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.v)}));
+const start=(location.hash||'#today').slice(1);
+go(RENDER[start]?start:'today');
+/* keep the demo honest: recompute badges on focus */
+window.addEventListener('focus',()=>{const nb=document.getElementById('navBadge');if(nb)nb.textContent=PENDING.length});
+</script>
 </body></html>

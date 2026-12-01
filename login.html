@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owner Dashboard | EK Designs</title><meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/brand.css">
+<style>body{background:linear-gradient(150deg,#241F18,#3C342A);min-height:100vh;display:flex;align-items:center;justify-content:center}
+.gate{background:#FAF7F2;border-radius:18px;padding:30px;max-width:400px;width:calc(100% - 32px);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.gate .mk{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#D8B579,#B08A4F);color:#241B0C;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:15px;margin-bottom:14px}</style>
+</head><body>
+<div class="gate">
+  <div class="mk">EK</div>
+  <h1 style="font-size:25px">Owner dashboard</h1>
+  <p class="muted" style="font-size:13.5px;margin:8px 0 18px">Leads, jobs, invoices, ad spend, SEO and the EK agent. Demo data only, no real client records.</p>
+  <label style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:#6F6558">Access code</label>
+  <input id="code" placeholder="Enter code" style="width:100%;padding:11px 12px;border:1px solid #E8E0D2;border-radius:9px;margin-top:5px;font-size:14px;font-family:inherit"
+    onkeydown="if(event.key==='Enter')go()">
+  <button class="btn btn--gold" style="width:100%;margin-top:12px" onclick="go()">Open dashboard</button>
+  <div id="err" style="color:#A3271F;font-size:12.5px;margin-top:8px;height:16px"></div>
+  <div style="text-align:center;margin-top:12px;font-size:12.5px"><a href="index.html" style="color:#8C6B36;font-weight:700">Back to the site</a></div>
+</div>
+<script>
+function go(){
+  var v=(document.getElementById('code').value||'').trim();
+  if(v==='ek2026'){try{sessionStorage.setItem('ek_auth','1')}catch(e){};location.href='admin.html';}
+  else{document.getElementById('err').textContent='That code is not right.'}
+}
+</script></body></html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a Free In-Home Measure | EK Designs Phoenix</title>
+<meta name="description" content="Pick a time and we will template your countertops in your kitchen, confirm the exact price and hold it for 30 days. Free measure across the Phoenix valley.">
+<link rel="canonical" href="https://lnlsolutions.github.io/ek-designs-demo/book.html">
+<meta property="og:title" content="Book a Free In-Home Measure | EK Designs Phoenix">
+<meta property="og:description" content="Pick a time and we will template your countertops in your kitchen, confirm the exact price and hold it for 30 days. Free measure across the Phoenix valley.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lnlsolutions.github.io/ek-designs-demo/book.html">
+<meta property="og:image" content="https://lnlsolutions.github.io/ek-designs-demo/assets/img/proj8.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/brand.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","@id":"https://lnlsolutions.github.io/ek-designs-demo/#business","name":"EK Designs Stone Fabrication","url":"https://lnlsolutions.github.io/ek-designs-demo/","telephone":"+14805254623","email":"Office@ekdesignsc.net","image":"https://lnlsolutions.github.io/ek-designs-demo/assets/img/proj8.jpg","address":{"@type":"PostalAddress","streetAddress":"5800 S 67th Ave","addressLocality":"Laveen","addressRegion":"AZ","postalCode":"85339","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":33.3639,"longitude":-112.1944},"areaServed":[{"@type":"City","name":"Phoenix"},{"@type":"City","name":"Laveen"},{"@type":"City","name":"Scottsdale"},{"@type":"City","name":"Tempe"},{"@type":"City","name":"Chandler"},{"@type":"City","name":"Gilbert"},{"@type":"City","name":"Mesa"},{"@type":"City","name":"Glendale"},{"@type":"City","name":"Peoria"},{"@type":"City","name":"Goodyear"},{"@type":"City","name":"Avondale"},{"@type":"City","name":"Queen Creek"}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:00"}],"priceRange":"$$","aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"38"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Stone fabrication","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Quartz countertops"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Granite countertops"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Marble countertops"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Outdoor kitchen countertops"}}]}}</script>
+
+</head><body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html"><b>EK DESIGNS</b><span>Stone Fabrication</span></a>
+    <nav class="links" id="navlinks"><a href="index.html">Home</a><a href="services.html">Services</a><a href="gallery.html">Gallery</a><a href="process.html">Process</a><a href="book.html" class=cur>Book a measure</a></nav>
+    <div class="hnav">
+      <a class="hphone" href="tel:+14805254623">(480) 525-4623</a>
+      <a class="btn btn--gold btn--sm" href="quote.html">Get my free quote</a>
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<section style="padding:52px 0 30px"><div class="wrap" style="max-width:880px">
+  <div class="eyebrow">Book a measure</div>
+  <h1 style="font-size:clamp(32px,4.4vw,46px)">Thirty minutes in your kitchen.</h1>
+  <p class="muted" style="max-width:620px;margin-top:12px">We template the counters, check that the cabinets are level, and talk through edges, cutouts and overhang. The exact price is confirmed the same day and holds for 30 days.</p>
+  <div class="grid2" style="margin-top:22px">
+    <div>
+      <div class="field"><label>What are we booking?</label>
+        <div class="opts" id="b_type">
+          <div class="opt on" data-v="Measure"><b>In-home measure</b><span>Free, 30 minutes</span></div>
+          <div class="opt" data-v="Showroom"><b>Showroom visit</b><span>See slabs, 5800 S 67th Ave</span></div>
+          <div class="opt" data-v="Install"><b>Install consultation</b><span>Talk through an existing job</span></div>
+        </div>
+      </div>
+      <div class="field"><label>Pick a day</label><div class="selrow" id="b_days"></div></div>
+      <div class="field"><label>Pick a time</label><div class="selrow" id="b_times"></div></div>
+    </div>
+    <div>
+      <div class="field"><label>Name</label><input id="b_name" placeholder="Full name"></div>
+      <div class="field"><label>Mobile</label><input id="b_phone" placeholder="(480) 000-0000"></div>
+      <div class="field"><label>Address</label><input id="b_addr" placeholder="Street, city, ZIP"></div>
+      <div class="field"><label>Anything we should know?</label><input id="b_note" placeholder="Island too, stairs, dogs, gate code"></div>
+      <button class="btn btn--gold" style="width:100%;margin-top:6px" onclick="bookNow()">Confirm my slot</button>
+      <div class="fnote" style="margin-top:10px">You will get a text confirmation and a reminder the day before. Reschedule any time by replying to it.</div>
+    </div>
+  </div>
+  <div id="bDone" hidden style="margin-top:22px"></div>
+</div></section>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="index.html" style="margin-bottom:14px"><b style="color:#F7F0E3">EK DESIGNS</b><span style="color:#D8B579">Stone Fabrication</span></a>
+        <p>Custom quartz, granite, marble and porcelain countertops, measured, fabricated and installed by one team across the Phoenix valley.</p>
+        <p style="margin-top:12px">ROC #23306614 · Licensed, bonded and insured</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <p><a href="services.html">Kitchen countertops</a></p>
+        <p><a href="services.html">Bathroom vanities</a></p>
+        <p><a href="services.html">Fireplaces and walls</a></p>
+        <p><a href="services.html">Outdoor kitchens</a></p>
+        <p><a href="services.html">Commercial and builder</a></p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <p><a href="gallery.html">Project gallery</a></p>
+        <p><a href="process.html">Our process</a></p>
+        <p><a href="quote.html">Free quote</a></p>
+        <p><a href="book.html">Book a measure</a></p>
+        <p><a href="login.html">Owner dashboard</a></p>
+      </div>
+      <div>
+        <h4>Visit or call</h4>
+        <p>5800 S 67th Ave<br>Laveen, AZ 85339</p>
+        <p style="margin-top:10px"><a href="tel:+14805254623">(480) 525-4623</a></p>
+        <p><a href="mailto:Office@ekdesignsc.net">Office@ekdesignsc.net</a></p>
+        <p style="margin-top:10px">Mon to Fri 8am to 5pm<br>Saturday by appointment</p>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 EK Designs Stone Fabrication. All rights reserved.</span>
+      <span>Website, SEO and automation by LNL Solutions</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/assistant.js"></script>
+</body></html>
