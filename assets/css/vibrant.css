@@ -1,0 +1,107 @@
+/* EK Designs — warmth and life layer. Sits after brand.css; identity stays cream, gold, ink. */
+:root{
+  --gold:#C0873A; --gold2:#EFCB8A; --gold3:#8A5A1E;
+  --sand:#F8F0DF; --sand2:#FBF5E9; --espresso:#241C13; --espresso2:#332818;
+  --pop:#B4552B; /* terracotta accent, used sparingly */
+  --line:rgba(192,135,58,.30);
+  --shadow:0 22px 50px rgba(36,28,19,.13);
+  --shadow-lift:0 26px 60px rgba(36,28,19,.20);
+}
+body{background:linear-gradient(180deg,#FDFAF4 0%,#FAF7F2 46%,#FBF5E9 100%)}
+
+/* eyebrow becomes a warm pill */
+.eyebrow{display:inline-block;background:rgba(239,203,138,.28);border:1px solid rgba(192,135,58,.34);
+  padding:6px 13px;border-radius:999px;color:var(--gold3);letter-spacing:.16em;margin-bottom:16px}
+
+/* headings get a warmer weight and a gold hairline flourish */
+h2{letter-spacing:-.015em}
+.sec-head h2:after{content:"";display:block;width:54px;height:3px;border-radius:3px;margin-top:14px;
+  background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.sec-head.center h2:after{margin-left:auto;margin-right:auto}
+
+/* buttons: richer gold, real lift, soft shine */
+.btn--gold{background:linear-gradient(135deg,#F3D49B 0%,#D9A85C 45%,#C0873A 100%);color:#2A1E0B;
+  box-shadow:0 14px 30px rgba(192,135,58,.38),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn--gold:hover{transform:translateY(-2px);box-shadow:0 20px 40px rgba(192,135,58,.46),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn--line{border-color:rgba(192,135,58,.55);color:var(--ink)}
+.btn--line:hover{background:rgba(239,203,138,.22);border-color:var(--gold)}
+.btn--ink{background:linear-gradient(135deg,var(--espresso),#3B2E1D)}
+
+/* cards: warmer, rounder, lifting on hover */
+.card{background:#fff;border:1px solid rgba(192,135,58,.20);border-radius:18px;overflow:hidden;
+  box-shadow:0 10px 26px rgba(36,28,19,.07);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lift);border-color:rgba(192,135,58,.45)}
+.card__b h3{color:var(--espresso)}
+.card__b a{color:var(--gold3)}
+.card__b a:hover{color:var(--pop)}
+
+/* steps and why: soft sand tiles with a gold number chip */
+.step,.why .item{background:linear-gradient(180deg,#fff,#FBF5E9);border:1px solid rgba(192,135,58,.22);
+  border-radius:16px;transition:transform .26s ease,box-shadow .26s ease}
+.step:hover,.why .item:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(36,28,19,.12)}
+.step .n,.why .item .n{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2A1E0B;font-weight:800}
+
+/* the stone strip: warm espresso band with gold lettering */
+.strip{background:linear-gradient(90deg,var(--espresso),var(--espresso2));border-top:1px solid rgba(239,203,138,.22);border-bottom:1px solid rgba(239,203,138,.22)}
+.strip span{color:#F3E3C4;letter-spacing:.14em}
+.strip span:before{content:"◆";color:var(--gold2);font-size:7px;margin-right:8px;vertical-align:middle}
+
+/* hero: warmer light, gold glow behind the headline */
+.hero2 .in h1 em{text-shadow:0 2px 30px rgba(239,203,138,.35)}
+.hero2:after{background:linear-gradient(90deg,rgba(24,18,11,.90) 0%,rgba(30,22,13,.62) 46%,rgba(40,30,16,.18) 100%)}
+.hero2 .proof b{color:var(--gold2)}
+.hero2 .proof{opacity:.95}
+
+/* feature bands: gold rim and deeper vignette */
+.bandimg{border:1px solid rgba(239,203,138,.30);box-shadow:var(--shadow)}
+.bandimg .txt h2,.bandimg .txt h3{text-shadow:0 2px 18px rgba(0,0,0,.45)}
+
+/* gallery tiles: warm frame, gentle zoom */
+.mosaic figure,.gal figure{border:1px solid rgba(192,135,58,.18);box-shadow:0 8px 22px rgba(36,28,19,.08);
+  transition:transform .3s ease,box-shadow .3s ease}
+.mosaic figure:hover,.gal figure:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(36,28,19,.18)}
+
+/* reviews: gold stars, warmer cards */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev{background:#fff;border:1px solid rgba(192,135,58,.22);border-radius:16px;padding:22px;box-shadow:0 10px 24px rgba(36,28,19,.07)}
+.rev .stars{color:var(--gold);font-size:15px;letter-spacing:2px;margin-bottom:10px}
+@media(max-width:900px){.revs{grid-template-columns:1fr}}
+
+/* service area chips */
+.areas{display:flex;flex-wrap:wrap;gap:9px}
+.areas span{background:#fff;border:1px solid rgba(192,135,58,.26);border-radius:999px;padding:8px 14px;
+  font-size:13px;color:var(--espresso);transition:all .2s ease}
+.areas span:hover{background:var(--sand);border-color:var(--gold);transform:translateY(-2px)}
+
+/* closing call to action: deep espresso with a gold glow */
+.cta{background:radial-gradient(120% 140% at 15% 0%,#3A2C18 0%,var(--espresso) 55%,#1C150E 100%);
+  border:1px solid rgba(239,203,138,.28);border-radius:24px;box-shadow:0 30px 70px rgba(36,28,19,.28);position:relative;overflow:hidden}
+.cta:before{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-160px;border-radius:50%;
+  background:radial-gradient(circle,rgba(239,203,138,.30),transparent 68%)}
+.cta h2{color:#fff}
+.cta p{color:#E9DCC4}
+.cta .btn--gold{position:relative;z-index:2}
+
+/* header: warmer glass, gold underline on the current link */
+header{background:rgba(253,250,244,.90);border-bottom:1px solid rgba(192,135,58,.26)}
+.links a{position:relative}
+.links a:hover{color:var(--gold3)}
+.links a.cur:after,.links a:hover:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--gold),var(--gold2))}
+
+/* faq: warm open state */
+.faq summary{color:var(--espresso)}
+.faq details[open] summary{color:var(--gold3)}
+.faq details{border-color:rgba(192,135,58,.22)}
+
+/* footer: espresso with gold rule */
+footer{background:linear-gradient(180deg,var(--espresso2),#1C150E);border-top:3px solid var(--gold)}
+
+/* small entrance life, honours reduced motion */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero2 .in>*{animation:rise .7s ease both}
+.hero2 .in>*:nth-child(2){animation-delay:.06s}
+.hero2 .in>*:nth-child(3){animation-delay:.12s}
+.hero2 .in>*:nth-child(4){animation-delay:.18s}
+.hero2 .in>*:nth-child(5){animation-delay:.24s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
